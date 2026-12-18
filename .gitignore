@@ -1,0 +1,6 @@
+themes_data.js
+current
+__pycache__/
+*.pyc
+*.qmlc
+*.jsc

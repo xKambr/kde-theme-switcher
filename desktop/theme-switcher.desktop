@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Theme Switcher
+Comment=Omarchy-style animated system theme switcher
+Exec=/home/xkamber/.local/bin/theme-switch
+Icon=preferences-desktop-color
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=theme;color;tokyo;catppuccin;nord;gruvbox;

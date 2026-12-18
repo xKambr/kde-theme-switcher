@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Theme Screensaver
+Comment=Omarchy-style theme-specific animated screensaver
+Exec=/home/xkamber/.local/bin/theme-screensaver
+Icon=preferences-desktop-screensaver
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=screensaver;theme;omarchy;lock;

@@ -1,0 +1,457 @@
+#!/usr/bin/env python3
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+DATA_DIR = HOME / ".local/share/theme-switcher"
+THEMES_FILE = DATA_DIR / "themes.json"
+CURRENT_FILE = DATA_DIR / "current"
+QML_FILE = DATA_DIR / "switcher.qml"
+JS_DATA_FILE = DATA_DIR / "themes_data.js"
+
+
+def hex_to_rgb(h: str) -> str:
+    h = h.lstrip("#")
+    return f"{int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)}"
+
+
+def load_themes() -> list[dict]:
+    with open(THEMES_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def get_current_id(themes: list[dict]) -> str:
+    if CURRENT_FILE.exists():
+        cid = CURRENT_FILE.read_text(encoding="utf-8").strip()
+        if any(t["id"] == cid for t in themes):
+            return cid
+    return themes[0]["id"]
+
+
+def write_plasma_colors(t: dict) -> None:
+    scheme = t["scheme_name"]
+    if Path(f"/usr/share/color-schemes/{scheme}.colors").exists():
+        subprocess.run(["plasma-apply-colorscheme", scheme], check=False)
+        return
+    out = HOME / ".local/share/color-schemes" / f"{scheme}.colors"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bg = hex_to_rgb(t["bg"])
+    bg_dark = hex_to_rgb(t["bg_dark"])
+    surface = hex_to_rgb(t["surface"])
+    sel = hex_to_rgb(t["selection"])
+    acc = hex_to_rgb(t["accent"])
+    fg = hex_to_rgb(t["fg"])
+    fg_dim = hex_to_rgb(t["fg_dim"])
+    muted = hex_to_rgb(t["muted"])
+    red = hex_to_rgb(t["red"])
+    green = hex_to_rgb(t["green"])
+    yellow = hex_to_rgb(t["yellow"])
+    purple = hex_to_rgb(t["purple"])
+    cyan = hex_to_rgb(t["cyan"])
+
+    content = f"""[ColorEffects:Disabled]
+Color=56,56,56
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color={bg_dark}
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate={surface}
+BackgroundNormal={surface}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={acc}
+ForegroundInactive={muted}
+ForegroundLink={acc}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[Colors:Complementary]
+BackgroundAlternate={bg_dark}
+BackgroundNormal={bg}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={acc}
+ForegroundInactive={muted}
+ForegroundLink={acc}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[Colors:Header]
+BackgroundAlternate={bg_dark}
+BackgroundNormal={bg_dark}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={acc}
+ForegroundInactive={muted}
+ForegroundLink={acc}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[Colors:Header][Inactive]
+BackgroundAlternate={bg_dark}
+BackgroundNormal={bg_dark}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={acc}
+ForegroundInactive={muted}
+ForegroundLink={acc}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg_dim}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[Colors:Selection]
+BackgroundAlternate={sel}
+BackgroundNormal={sel}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={fg}
+ForegroundInactive={fg_dim}
+ForegroundLink={cyan}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[Colors:Tooltip]
+BackgroundAlternate={bg_dark}
+BackgroundNormal={bg_dark}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={acc}
+ForegroundInactive={muted}
+ForegroundLink={acc}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[Colors:View]
+BackgroundAlternate={bg_dark}
+BackgroundNormal={bg}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={acc}
+ForegroundInactive={muted}
+ForegroundLink={acc}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[Colors:Window]
+BackgroundAlternate={bg_dark}
+BackgroundNormal={bg}
+DecorationFocus={acc}
+DecorationHover={acc}
+ForegroundActive={acc}
+ForegroundInactive={muted}
+ForegroundLink={acc}
+ForegroundNegative={red}
+ForegroundNeutral={yellow}
+ForegroundNormal={fg}
+ForegroundPositive={green}
+ForegroundVisited={purple}
+
+[General]
+AccentColor={acc}
+ColorScheme={scheme}
+Name={t["name"]}
+shadeSortColumn=true
+
+[KDE]
+contrast=4
+
+[WM]
+activeBackground={bg_dark}
+activeBlend={fg}
+activeForeground={fg}
+inactiveBackground={bg_dark}
+inactiveBlend={muted}
+inactiveForeground={muted}
+"""
+    out.write_text(content, encoding="utf-8")
+    subprocess.run(["plasma-apply-colorscheme", scheme], check=False)
+
+
+def write_konsole(t: dict) -> None:
+    kdir = HOME / ".local/share/konsole"
+    kdir.mkdir(parents=True, exist_ok=True)
+    ansi = t["ansi"]
+    lines = [
+        "[Background]", f"Color={hex_to_rgb(t['bg'])}", "",
+        "[BackgroundFaint]", f"Color={hex_to_rgb(t['bg_dark'])}", "",
+        "[BackgroundIntense]", f"Color={hex_to_rgb(t['bg_dark'])}", "",
+    ]
+    for i in range(8):
+        lines += [
+            f"[Color{i}]", f"Color={hex_to_rgb(ansi[i])}", "",
+            f"[Color{i}Faint]", f"Color={hex_to_rgb(ansi[i])}", "",
+            f"[Color{i}Intense]", f"Color={hex_to_rgb(ansi[i + 8])}", "",
+        ]
+    lines += [
+        "[Foreground]", f"Color={hex_to_rgb(t['fg'])}", "",
+        "[ForegroundFaint]", f"Color={hex_to_rgb(t['muted'])}", "",
+        "[ForegroundIntense]", f"Color={hex_to_rgb(t['fg'])}", "",
+        "[General]", "Blur=false", "ColorRandomization=false",
+        f"Description={t['name']}", "Opacity=1", "Wallpaper=", "",
+    ]
+    (kdir / "ActiveTheme.colorscheme").write_text("\n".join(lines), encoding="utf-8")
+    (kdir / "ActiveTheme.profile").write_text(
+        f"[Appearance]\nColorScheme=ActiveTheme\n\n[General]\nName=Active Theme\nParent=FALLBACK/\n",
+        encoding="utf-8",
+    )
+    konsolerc = HOME / ".config/konsolerc"
+    konsolerc.parent.mkdir(parents=True, exist_ok=True)
+    konsolerc.write_text("[Desktop Entry]\nDefaultProfile=ActiveTheme.profile\n", encoding="utf-8")
+
+
+def write_ghostty(t: dict) -> None:
+    p = HOME / ".config/ghostty/config"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f"theme = {t['ghostty']}\n", encoding="utf-8")
+
+
+def write_alacritty(t: dict) -> None:
+    p = HOME / ".config/alacritty/alacritty.toml"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    a = t["ansi"]
+    p.write_text(
+        f"""[colors.primary]
+background = "{t['bg']}"
+foreground = "{t['fg']}"
+
+[colors.selection]
+background = "{t['selection']}"
+foreground = "{t['fg']}"
+
+[colors.normal]
+black = "{a[0]}"
+red = "{a[1]}"
+green = "{a[2]}"
+yellow = "{a[3]}"
+blue = "{a[4]}"
+magenta = "{a[5]}"
+cyan = "{a[6]}"
+white = "{a[7]}"
+
+[colors.bright]
+black = "{a[8]}"
+red = "{a[9]}"
+green = "{a[10]}"
+yellow = "{a[11]}"
+blue = "{a[12]}"
+magenta = "{a[13]}"
+cyan = "{a[14]}"
+white = "{a[15]}"
+""",
+        encoding="utf-8",
+    )
+
+
+def write_fish(t: dict) -> None:
+    confd = HOME / ".config/fish/conf.d"
+    confd.mkdir(parents=True, exist_ok=True)
+    old = confd / "tokyo_night.fish"
+    if old.exists():
+        old.unlink()
+    c = lambda k: t[k].lstrip("#")
+    (confd / "active_theme.fish").write_text(
+        f"""# {t['name']} Fish Shell Palette
+set -g fish_color_normal {c('fg')}
+set -g fish_color_command {c('blue')}
+set -g fish_color_keyword {c('purple')}
+set -g fish_color_quote {c('green')}
+set -g fish_color_redirection {c('cyan')}
+set -g fish_color_end {c('yellow')}
+set -g fish_color_error {c('red')}
+set -g fish_color_param {c('fg')}
+set -g fish_color_comment {c('muted')}
+set -g fish_color_selection --background={c('selection')}
+set -g fish_color_search_match --background={c('selection')}
+set -g fish_color_operator {c('cyan')}
+set -g fish_color_escape {c('purple')}
+set -g fish_color_autosuggestion {c('muted')}
+set -g fish_color_cancel {c('red')} --reverse
+
+set -g fish_pager_color_progress {c('muted')}
+set -g fish_pager_color_prefix {c('cyan')} --underline
+set -g fish_pager_color_completion {c('fg')}
+set -g fish_pager_color_description {c('muted')}
+set -g fish_pager_color_selected_background --background={c('selection')}
+""",
+        encoding="utf-8",
+    )
+
+
+def write_btop(t: dict) -> None:
+    bdir = HOME / ".config/btop/themes"
+    bdir.mkdir(parents=True, exist_ok=True)
+    (bdir / "active.theme").write_text(
+        f"""# {t['name']} theme for btop
+theme[main_bg]="{t['bg']}"
+theme[main_fg]="{t['fg']}"
+theme[title]="{t['fg']}"
+theme[hi_fg]="{t['accent']}"
+theme[selected_bg]="{t['selection']}"
+theme[selected_fg]="{t['fg']}"
+theme[inactive_fg]="{t['muted']}"
+theme[graph_text]="{t['fg_dim']}"
+theme[meter_bg]="{t['surface']}"
+theme[proc_misc]="{t['cyan']}"
+theme[cpu_box]="{t['blue']}"
+theme[mem_box]="{t['green']}"
+theme[net_box]="{t['purple']}"
+theme[proc_box]="{t['yellow']}"
+theme[div_line]="{t['surface']}"
+theme[temp_start]="{t['green']}"
+theme[temp_mid]="{t['yellow']}"
+theme[temp_end]="{t['red']}"
+theme[cpu_start]="{t['blue']}"
+theme[cpu_mid]="{t['purple']}"
+theme[cpu_end]="{t['red']}"
+theme[free_start]="{t['green']}"
+theme[free_mid]="{t['cyan']}"
+theme[free_end]="{t['blue']}"
+theme[cached_start]="{t['cyan']}"
+theme[cached_mid]="{t['blue']}"
+theme[cached_end]="{t['purple']}"
+theme[available_start]="{t['yellow']}"
+theme[available_mid]="{t['green']}"
+theme[available_end]="{t['cyan']}"
+theme[used_start]="{t['red']}"
+theme[used_mid]="{t['yellow']}"
+theme[used_end]="{t['purple']}"
+theme[download_start]="{t['blue']}"
+theme[download_mid]="{t['cyan']}"
+theme[download_end]="{t['green']}"
+theme[upload_start]="{t['purple']}"
+theme[upload_mid]="{t['red']}"
+theme[upload_end]="{t['yellow']}"
+""",
+        encoding="utf-8",
+    )
+    (HOME / ".config/btop/btop.conf").write_text(
+        'color_theme = "active"\ntheme_background = true\n', encoding="utf-8"
+    )
+
+
+def apply_wallpaper(t: dict) -> None:
+    wp = t.get("wallpaper", "")
+    if wp and Path(wp).exists():
+        script = (
+            'var allDesktops = desktops();'
+            'for (var i = 0; i < allDesktops.length; i++) {'
+            '  var d = allDesktops[i];'
+            '  d.wallpaperPlugin = "org.kde.image";'
+            '  d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];'
+            f'  d.writeConfig("Image", "file://{wp}");'
+            '}'
+        )
+        subprocess.run(
+            ["qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script],
+            check=False,
+        )
+
+
+def apply_theme(theme_id: str) -> None:
+    themes = load_themes()
+    match = next((t for t in themes if t["id"] == theme_id), None)
+    if not match:
+        print(f"Unknown theme: {theme_id}", file=sys.stderr)
+        sys.exit(1)
+    write_plasma_colors(match)
+    write_konsole(match)
+    write_ghostty(match)
+    write_alacritty(match)
+    write_fish(match)
+    write_btop(match)
+    apply_wallpaper(match)
+    CURRENT_FILE.write_text(match["id"], encoding="utf-8")
+    subprocess.run(
+        ["notify-send", "-a", "Theme Switcher", "Theme Applied", match["name"]],
+        check=False,
+    )
+
+
+def launch_picker() -> None:
+    themes = load_themes()
+    current_id = get_current_id(themes)
+    active_palette = next(t for t in themes if t["id"] == current_id)
+    js_content = (
+        f"var currentId = {json.dumps(current_id)};\n"
+        f"var activePalette = {json.dumps(active_palette)};\n"
+        f"var themes = {json.dumps(themes)};\n"
+    )
+    JS_DATA_FILE.write_text(js_content, encoding="utf-8")
+
+    env = os.environ.copy()
+    env["QT_FORCE_STDERR_LOGGING"] = "1"
+    env["QML_DISABLE_DISK_CACHE"] = "1"
+    existing_rules = env.get("QT_LOGGING_RULES", "").strip()
+    env["QT_LOGGING_RULES"] = (
+        f"{existing_rules};qml.debug=true" if existing_rules else "qml.debug=true"
+    )
+    env.pop("QT_LOGGING_TO_CONSOLE", None)
+    env.pop("QT_MESSAGE_PATTERN", None)
+
+    proc = subprocess.run(
+        ["qml6", str(QML_FILE)],
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    for line in combined.splitlines():
+        if "SELECT:" in line:
+            chosen = line.split("SELECT:", 1)[1].strip()
+            if chosen:
+                apply_theme(chosen)
+            return
+
+
+def main() -> None:
+    if len(sys.argv) > 1:
+        arg = sys.argv[1]
+        if arg in ("--list", "-l"):
+            for t in load_themes():
+                print(f"{t['id']:20s} {t['name']}")
+            return
+        apply_theme(arg)
+    else:
+        launch_picker()
+
+
+if __name__ == "__main__":
+    main()

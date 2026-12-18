@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+DATA_DIR = HOME / ".local/share/theme-switcher"
+THEMES_FILE = DATA_DIR / "themes.json"
+CURRENT_FILE = DATA_DIR / "current"
+SCREENSAVER_QML = DATA_DIR / "screensaver.qml"
+JS_DATA_FILE = DATA_DIR / "themes_data.js"
+
+
+def load_themes() -> list[dict]:
+    with open(THEMES_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def get_current_id(themes: list[dict]) -> str:
+    if CURRENT_FILE.exists():
+        cid = CURRENT_FILE.read_text(encoding="utf-8").strip()
+        if any(t["id"] == cid for t in themes):
+            return cid
+    return themes[0]["id"]
+
+
+def main() -> None:
+    themes = load_themes()
+    if len(sys.argv) > 1:
+        arg = sys.argv[1]
+        if arg in ("--list", "-l"):
+            for t in themes:
+                print(f"{t['id']:20s} {t['name']}")
+            return
+        if not any(t["id"] == arg for t in themes):
+            print(f"Unknown theme: {arg}", file=sys.stderr)
+            sys.exit(1)
+        current_id = arg
+    else:
+        current_id = get_current_id(themes)
+
+    active_palette = next(t for t in themes if t["id"] == current_id)
+    js_content = (
+        f"var currentId = {json.dumps(current_id)};\n"
+        f"var activePalette = {json.dumps(active_palette)};\n"
+        f"var themes = {json.dumps(themes)};\n"
+    )
+    JS_DATA_FILE.write_text(js_content, encoding="utf-8")
+
+    env = os.environ.copy()
+    env["QML_DISABLE_DISK_CACHE"] = "1"
+    subprocess.run(["qml6", str(SCREENSAVER_QML)], env=env, check=False)
+
+
+if __name__ == "__main__":
+    main()
