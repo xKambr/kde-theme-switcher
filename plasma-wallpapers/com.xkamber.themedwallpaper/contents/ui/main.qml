@@ -189,6 +189,33 @@ WallpaperItem {
                     ctx.lineWidth = 2.5;
                     ctx.beginPath(); ctx.moveTo(w * 0.5 - ow + ox, oy); ctx.lineTo(w * 0.5 + ow + ox, oy); ctx.stroke();
                 }
+                // Expanding elliptical water ripples
+                for (i = 0; i < 5; i++) {
+                    var rp = ((root.t * 0.22 + i / 5) % 1.0);
+                    var rrx = 40 + rp * 320;
+                    var rry = 8 + rp * 54;
+                    var rcx = w * 0.5 + Math.sin(i * 2.1) * 160;
+                    var rcy = h * 0.66 + (i % 3) * 65;
+                    ctx.globalAlpha = (1.0 - rp) * 0.22;
+                    ctx.strokeStyle = i % 2 === 0 ? "#00f0ff" : "#ff5e7e";
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.ellipse(rcx - rrx, rcy - rry, rrx * 2, rry * 2);
+                    ctx.stroke();
+                }
+                // Gentle horizontal sine wave crests
+                for (i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    var wy0 = h * (0.60 + i * 0.09);
+                    for (var wx = 0; wx <= w; wx += 28) {
+                        var wy = wy0 + Math.sin(wx * 0.012 + root.t * (1.2 + i * 0.25) + i) * 5;
+                        if (wx === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+                    }
+                    ctx.globalAlpha = 0.14;
+                    ctx.strokeStyle = i % 2 === 0 ? "#ff5e7e" : "#00f0ff";
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
                 ctx.globalAlpha = 1.0;
             } else if (root.themeId === "tokyo-night" || root.themeId === "cyberpunk") {
                 ctx.lineWidth = 1.5;
