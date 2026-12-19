@@ -685,6 +685,7 @@
     "scheme_name": "Synthwave84",
     "ghostty": "Synthwave84",
     "wallpaper": "/home/xkamber/Pictures/synthwave-84-wallpaper.jpg",
+    "wallpaper_plugin": "com.xkamber.synthwave",
     "bg": "#1a102e",
     "bg_dark": "#100820",
     "surface": "#2b184a",

@@ -368,6 +368,20 @@ theme[upload_end]="{t['yellow']}"
 
 
 def apply_wallpaper(t: dict) -> None:
+    plugin = t.get("wallpaper_plugin", "")
+    if plugin:
+        script = (
+            'var allDesktops = desktops();'
+            'for (var i = 0; i < allDesktops.length; i++) {'
+            '  var d = allDesktops[i];'
+            f'  d.wallpaperPlugin = "{plugin}";'
+            '}'
+        )
+        subprocess.run(
+            ["qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script],
+            check=False,
+        )
+        return
     wp = t.get("wallpaper", "")
     if wp and Path(wp).exists():
         script = (

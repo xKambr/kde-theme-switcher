@@ -7,7 +7,8 @@ mkdir -p "$HOME/.local/bin" \
          "$HOME/.local/share/theme-switcher" \
          "$HOME/.local/share/applications" \
          "$HOME/Pictures" \
-         "$HOME/Pictures/lockscreens"
+         "$HOME/Pictures/lockscreens" \
+         "$HOME/.local/share/plasma/wallpapers"
 
 cp "$REPO_DIR/bin/theme-switch" "$HOME/.local/bin/theme-switch"
 cp "$REPO_DIR/bin/theme-screensaver" "$HOME/.local/bin/theme-screensaver"
@@ -19,6 +20,7 @@ sed "s|/home/xkamber|$HOME|g" "$REPO_DIR/themes.json" > "$HOME/.local/share/them
 
 cp "$REPO_DIR/wallpapers/"* "$HOME/Pictures/"
 cp "$REPO_DIR/lockscreens/"* "$HOME/Pictures/lockscreens/"
+cp -r "$REPO_DIR/plasma-wallpapers/"* "$HOME/.local/share/plasma/wallpapers/"
 
 for f in "$REPO_DIR/desktop/"*.desktop; do
     sed "s|/home/xkamber|$HOME|g" "$f" > "$HOME/.local/share/applications/$(basename "$f")"
