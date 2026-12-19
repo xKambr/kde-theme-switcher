@@ -10,6 +10,7 @@ Window {
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
 
     property string activeId: ThemeData.currentId
+    property string activeUser: (ThemeData.currentUser || "user")
     property var activePalette: ThemeData.activePalette
     property bool canDismiss: false
     property real lastMouseX: -1
@@ -18,51 +19,30 @@ Window {
     property var particles: []
     property var streams: []
 
-    function themeLogo(id) {
-        switch (id) {
-        case "tokyo-night":
-            return "▀█▀ █▀█ █▄▀ █▄█ █▀█   █▄ █ █ █▀▀ █ █ ▀█▀\n █  █▄█ █ █  █  █▄█   █ ▀█ █ █▄█ █▀█  █ ";
-        case "catppuccin-mocha":
-            return "█▀▀ █▀█ ▀█▀ █▀█ █▀█ █ █ █▀▀ █▀▀ █ █▄ █\n█▄▄ █▀█  █  █▀▀ █▀▀ █▄█ █▄▄ █▄▄ █ █ ▀█";
-        case "nord":
-            return "█▄ █ █▀█ █▀█ █▀▄\n█ ▀█ █▄█ █▀▄ █▄▀";
-        case "gruvbox-dark":
-            return "█▀▀ █▀█ █ █ █ █ █▄▄ █▀█ ▀▄▀\n█▄█ █▀▄ █▄█ ▀▄▀ █▄█ █▄█ █ █";
-        case "rose-pine":
-            return "█▀█ █▀█ █▀▀ █▀▀   █▀█ █ █▄ █ █▀▀\n█▀▄ █▄█ ▄▄█ ██▄   █▀▀ █ █ ▀█ ██▄";
-        case "kanagawa":
-            return "█▄▀ █▀█ █▄ █ █▀█ █▀▀ █▀█ █ █ █ █▀█\n█ █ █▀█ █ ▀█ █▀█ █▄█ █▀█ ▀▄▀▄▀ █▀█";
-        case "cachyos":
-            return "█▀▀ █▀█ █▀▀ █ █ █▄█ █▀█ █▀▀\n█▄▄ █▀█ █▄▄ █▀█  █  █▄█ ▄▄█";
-        case "everforest":
-            return "█▀▀ █ █ █▀▀ █▀█ █▀▀ █▀█ █▀█ █▀▀ █▀▀ ▀█▀\n██▄ ▀▄▀ ██▄ █▀▄ █▀  █▄█ █▀▄ ██▄ ▄▄█  █ ";
-        case "dracula":
-            return "█▀▄ █▀█ █▀█ █▀▀ █ █ █   █▀█\n█▄▀ █▀▄ █▀█ █▄▄ █▄█ █▄▄ █▀█";
-        case "one-dark":
-            return "█▀█ █▄ █ █▀▀   █▀▄ █▀█ █▀█ █▄▀\n█▄█ █ ▀█ ██▄   █▄▀ █▀█ █▀▄ █ █";
-        case "solarized-dark":
-            return "█▀▀ █▀█ █   █▀█ █▀█ █ ▀█ █▀▀ █▀▄\n▄▄█ █▄█ █▄▄ █▀█ █▀▄ █ █▄ ██▄ █▄▀";
-        case "catppuccin-latte":
-            return "█▀▀ █▀█ ▀█▀ █▀█ █▀█ █ █   █   █▀█ ▀█▀ ▀█▀ █▀▀\n█▄▄ █▀█  █  █▀▀ █▀▀ █▄█   █▄▄ █▀█  █   █  ██▄";
-        case "ayu-mirage":
-            return "█▀█ █▄█ █ █   █▀▄▀█ █ █▀█ █▀█ █▀▀ █▀▀\n█▀█  █  █▄█   █ ▀ █ █ █▀▄ █▀█ █▄█ ██▄";
-        case "monokai-pro":
-            return "█▀▄▀█ █▀█ █▄ █ █▀█ █▄▀ █▀█ █   █▀█ █▀█ █▀█\n█ ▀ █ █▄█ █ ▀█ █▄█ █ █ █▀█ █   █▀▀ █▀▄ █▄█";
-        case "oxocarbon":
-            return "█▀█ ▀▄▀ █▀█ █▀▀ █▀█ █▀█ █▄▄ █▀█ █▄ █\n█▄█ █ █ █▄█ █▄▄ █▀█ █▀▄ █▄█ █▄█ █ ▀█";
-        case "cyberpunk":
-            return "█▀▀ █▄█ █▄▄ █▀▀ █▀█ █▀█ █ █ █▄ █ █▄▀\n█▄▄  █  █▄█ ██▄ █▀▄ █▀▀ █▄█ █ ▀█ █ █";
-        case "moonfly":
-            return "█▀▄▀█ █▀█ █▀█ █▄ █ █▀▀ █   █▄█\n█ ▀ █ █▄█ █▄█ █ ▀█ █▀  █▄▄  █ ";
-        case "synthwave-84":
-            return "█▀▀ █▄█ █▄ █ ▀█▀ █ █ █ █ █ █▀█ █ █ █▀▀   ▄▀▀ █ █\n▄▄█  █  █ ▀█  █  █▀█ ▀▄▀▄▀ █▀█ ▀▄▀ ██▄   █▄█ ▀▀█";
-        case "material-ocean":
-            return "█▀▄▀█ █▀█ ▀█▀ █▀▀ █▀█ █ █▀█ █   █▀█ █▀▀ █▀▀ █▀█ █▄ █\n█ ▀ █ █▀█  █  ██▄ █▀▄ █ █▀█ █▄▄ █▄█ █▄▄ ██▄ █▀█ █ ▀█";
-        case "gruvbox-light":
-            return "█▀▀ █▀█ █ █ █ █ █▄▄ █▀█ ▀▄▀   █   █ █▀▀ █ █ ▀█▀\n█▄█ █▀▄ █▄█ ▀▄▀ █▄█ █▄█ █ █   █▄▄ █ █▄█ █▀█  █ ";
-        default:
-            return activePalette.name.toUpperCase();
+    function renderAscii(str) {
+        var glyphs = {
+            "A": ["█▀█", "█▀█"], "B": ["█▀▄", "█▄█"], "C": ["█▀▀", "█▄▄"], "D": ["█▀▄", "█▄▀"],
+            "E": ["█▀▀", "██▄"], "F": ["█▀▀", "█▀ "], "G": ["█▀▀", "█▄█"], "H": ["█ █", "█▀█"],
+            "I": ["█", "█"], "J": ["  █", "█▄█"], "K": ["█▄▀", "█ █"], "L": ["█  ", "█▄▄"],
+            "M": ["█▀▄▀█", "█ ▀ █"], "N": ["█▄ █", "█ ▀█"], "O": ["█▀█", "█▄█"], "P": ["█▀█", "█▀▀"],
+            "Q": ["█▀█", "▀▀█"], "R": ["█▀█", "█▀▄"], "S": ["█▀▀", "▄▄█"], "T": ["▀█▀", " █ "],
+            "U": ["█ █", "█▄█"], "V": ["█ █", "▀▄▀"], "W": ["█ █ █", "▀▄▀▄▀"], "X": ["▀▄▀", "█ █"],
+            "Y": ["█▄█", " █ "], "Z": ["▀█", "█▄"],
+            "0": ["█▀█", "█▄█"], "1": ["▄█", " █"], "2": ["▀█", "█▄"], "3": ["▀█", "▄█"],
+            "4": ["█ █", "▀▀█"], "5": ["█▀▀", "▄▄█"], "6": ["█▀▀", "█▄█"], "7": ["▀▀█", "  █"],
+            "8": ["█▀█", "█▄█"], "9": ["█▀█", "▀▀█"],
+            "-": ["   ", "▀▀▀"], "_": ["   ", "▄▄▄"], " ": ["  ", "  "]
+        };
+        var s = (str || "USER").toUpperCase();
+        var top = [];
+        var bot = [];
+        for (var i = 0; i < s.length; i++) {
+            var ch = s.charAt(i);
+            var g = glyphs[ch] || [ch, " "];
+            top.push(g[0]);
+            bot.push(g[1]);
         }
+        return top.join(" ") + "\n" + bot.join(" ");
     }
 
     function initScene(w, h) {
@@ -606,25 +586,28 @@ Window {
         }
     }
 
+    Text {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.topMargin: 36
+        anchors.leftMargin: 42
+        text: root.renderAscii(root.activeUser)
+        color: root.activePalette.accent
+        font.family: "monospace"
+        font.pixelSize: 22
+        font.bold: true
+        horizontalAlignment: Text.AlignLeft
+
+        SequentialAnimation on opacity {
+            loops: Animation.Infinite
+            NumberAnimation { from: 0.72; to: 1.0; duration: 2400; easing.type: Easing.InOutSine }
+            NumberAnimation { from: 1.0; to: 0.72; duration: 2400; easing.type: Easing.InOutSine }
+        }
+    }
+
     Column {
         anchors.centerIn: parent
         spacing: 18
-
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: root.themeLogo(root.activeId)
-            color: root.activePalette.accent
-            font.family: "monospace"
-            font.pixelSize: 18
-            font.bold: true
-            horizontalAlignment: Text.AlignHCenter
-
-            SequentialAnimation on opacity {
-                loops: Animation.Infinite
-                NumberAnimation { from: 0.72; to: 1.0; duration: 2400; easing.type: Easing.InOutSine }
-                NumberAnimation { from: 1.0; to: 0.72; duration: 2400; easing.type: Easing.InOutSine }
-            }
-        }
 
         Text {
             id: clockText
