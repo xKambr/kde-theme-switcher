@@ -223,11 +223,11 @@ Window {
     }
 
     Timer {
-        interval: 33
+        interval: 16
         running: true
         repeat: true
         onTriggered: {
-            root.t += 0.033;
+            root.t += 0.016;
             bgCanvas.requestPaint();
         }
     }
@@ -235,6 +235,7 @@ Window {
     Canvas {
         id: bgCanvas
         anchors.fill: parent
+        Component.onCompleted: root.initScene(width, height)
         onWidthChanged: root.initScene(width, height)
         onHeightChanged: root.initScene(width, height)
 
@@ -243,6 +244,9 @@ Window {
             var w = width;
             var h = height;
             if (w <= 0 || h <= 0) return;
+            if (root.particles.length === 0 && root.streams.length === 0) {
+                root.initScene(w, h);
+            }
 
             ctx.fillStyle = root.activePalette.bg;
             ctx.fillRect(0, 0, w, h);
@@ -521,10 +525,11 @@ Window {
                 }
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "moonfly") {
-                ctx.globalAlpha = 0.14;
+                var mrad = 58 + Math.sin(root.t * 1.4) * 5;
+                ctx.globalAlpha = 0.14 + 0.05 * Math.sin(root.t * 1.4);
                 ctx.fillStyle = root.activePalette.blue;
                 ctx.beginPath();
-                ctx.arc(w * 0.82, h * 0.22, 58, 0, Math.PI * 2);
+                ctx.arc(w * 0.82, h * 0.22, mrad, 0, Math.PI * 2);
                 ctx.fill();
                 for (i = 0; i < root.particles.length; i++) {
                     var mf = root.particles[i];
@@ -534,13 +539,27 @@ Window {
                     ctx.arc(mf.x, mf.y, mf.r, 0, Math.PI * 2);
                     ctx.fill();
                 }
+                var stProg = (root.t * 0.45) % 1.0;
+                if (stProg < 0.35) {
+                    var sp = stProg / 0.35;
+                    var sx0 = w * (0.15 + sp * 0.55);
+                    var sy0 = h * (0.08 + sp * 0.28);
+                    ctx.globalAlpha = (1.0 - sp) * 0.75;
+                    ctx.strokeStyle = root.activePalette.cyan;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(sx0, sy0);
+                    ctx.lineTo(sx0 - 70, sy0 - 35);
+                    ctx.stroke();
+                }
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "synthwave-84") {
                 var swy = h * 0.52;
                 ctx.fillStyle = root.activePalette.accent;
                 for (i = 0; i < 6; i++) {
-                    ctx.globalAlpha = 0.18 - i * 0.02;
-                    ctx.fillRect(w * 0.5 - 110, swy - 130 + i * 22, 220, 14 - i);
+                    ctx.globalAlpha = 0.16 + 0.05 * Math.sin(root.t * 2.0 + i * 0.5) - i * 0.02;
+                    var swOff = Math.sin(root.t * 1.5 + i) * 6;
+                    ctx.fillRect(w * 0.5 - 110 + swOff, swy - 130 + i * 22, 220, 14 - i);
                 }
                 ctx.strokeStyle = root.activePalette.cyan;
                 ctx.lineWidth = 1.5;
@@ -549,6 +568,14 @@ Window {
                     ctx.beginPath();
                     ctx.moveTo(w * 0.5 + i * 28, swy);
                     ctx.lineTo(w * 0.5 + i * 120, h);
+                    ctx.stroke();
+                }
+                for (i = 0; i < 8; i++) {
+                    var sprog = ((root.t * 0.45 + i / 8) % 1.0);
+                    var sgy = swy + sprog * sprog * (h - swy);
+                    ctx.beginPath();
+                    ctx.moveTo(0, sgy);
+                    ctx.lineTo(w, sgy);
                     ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
@@ -636,6 +663,12 @@ Window {
             loops: Animation.Infinite
             NumberAnimation { from: 0.72; to: 1.0; duration: 2400; easing.type: Easing.InOutSine }
             NumberAnimation { from: 1.0; to: 0.72; duration: 2400; easing.type: Easing.InOutSine }
+        }
+
+        SequentialAnimation on anchors.topMargin {
+            loops: Animation.Infinite
+            NumberAnimation { from: 34; to: 40; duration: 3000; easing.type: Easing.InOutSine }
+            NumberAnimation { from: 40; to: 34; duration: 3000; easing.type: Easing.InOutSine }
         }
     }
 
