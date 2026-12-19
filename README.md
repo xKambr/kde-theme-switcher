@@ -1,25 +1,33 @@
-# KDE Plasma 6 Theme Switcher & Screensaver
+# KDE Plasma 6 Theme Switcher, Animated Wallpapers & Screensaver
 
-An Omarchy-inspired animated theme switcher and theme-specific screensaver for KDE Plasma 6 (Wayland), built with Python and QML 6.
+An Omarchy-inspired, full-system theme switcher for KDE Plasma 6 (Wayland), featuring a fullscreen translucent preview switcher, per-theme animated desktop wallpapers, per-theme lock screens, and a 60fps Omarchy-style screensaver.
 
-## Included Themes
+## Included Themes (20)
 
-- **Tokyo Night** (`tokyo-night`) — Neon matrix rain screensaver
-- **Catppuccin Mocha** (`catppuccin-mocha`) — Pastel bokeh orbs screensaver
-- **Nord** (`nord`) — Arctic aurora borealis ribbons screensaver
-- **Gruvbox Dark** (`gruvbox-dark`) — Retro CRT scanlines & pulsing grid screensaver
-- **Rosé Pine** (`rose-pine`) — Drifting twilight fireflies screensaver
-- **Kanagawa** (`kanagawa`) — Flowing ukiyo-e waves screensaver
-- **CachyOS Default** (`cachyos`) — Emerald/teal starfield warp screensaver
-- **Everforest Dark** (`everforest`) — Drifting forest fireflies screensaver
-- **Dracula** (`dracula`) — Pulsing synthwave rings screensaver
-- **One Dark** (`one-dark`) — Connected constellation nodes screensaver
-- **Solarized Dark** (`solarized-dark`) — Orbiting solar corona rings screensaver
-- **Catppuccin Latte** (`catppuccin-latte`) — Floating pastel morning orbs screensaver
+- **Tokyo Night** (`tokyo-night`)
+- **Catppuccin Mocha** (`catppuccin-mocha`)
+- **Nord** (`nord`)
+- **Gruvbox Dark** (`gruvbox-dark`)
+- **Rosé Pine** (`rose-pine`)
+- **Kanagawa** (`kanagawa`)
+- **CachyOS Default** (`cachyos`)
+- **Everforest Dark** (`everforest`)
+- **Dracula** (`dracula`)
+- **One Dark** (`one-dark`)
+- **Solarized Dark** (`solarized-dark`)
+- **Catppuccin Latte** (`catppuccin-latte`)
+- **Ayu Mirage** (`ayu-mirage`)
+- **Monokai Pro** (`monokai-pro`)
+- **Oxocarbon** (`oxocarbon`)
+- **Cyberpunk** (`cyberpunk`)
+- **Moonfly** (`moonfly`)
+- **Synthwave: Sunset Ocean** (`synthwave-ocean`)
+- **Material Ocean** (`material-ocean`)
+- **Gruvbox Light** (`gruvbox-light`)
 
 ## What Gets Themed
 
-- **KDE Plasma 6**: Color scheme (`plasma-apply-colorscheme`) and desktop wallpaper (`qdbus6`)
+- **KDE Plasma 6**: Color scheme (`plasma-apply-colorscheme`), animated desktop wallpaper (`com.xkamber.themedwallpaper` via `qdbus6`), and lock screen (`kscreenlockerrc` via `kwriteconfig6`)
 - **Konsole**: `ActiveTheme` colorscheme & profile
 - **Ghostty**: `~/.config/ghostty/config`
 - **Alacritty**: `~/.config/alacritty/alacritty.toml`
@@ -28,11 +36,8 @@ An Omarchy-inspired animated theme switcher and theme-specific screensaver for K
 
 ## Dependencies
 
-- `python3`
-- `qml6` (Qt 6 QML runtime)
-- `plasma-apply-colorscheme`
-- `qdbus6`
-- `notify-send`
+- `python3`, `qml6` (Qt 6 QML runtime)
+- `plasma-apply-colorscheme`, `qdbus6`, `kwriteconfig6`, `notify-send`
 
 ## Installation
 
@@ -43,16 +48,16 @@ An Omarchy-inspired animated theme switcher and theme-specific screensaver for K
 ## Usage
 
 ```bash
-# Launch the interactive theme picker
+# Launch the fullscreen translucent theme picker
 theme-switch
 
 # Apply a theme directly
-theme-switch nord
+theme-switch synthwave-ocean
 
 # List available themes
 theme-switch --list
 
-# Launch the active theme's screensaver (or preview a specific theme)
+# Launch the active theme's screensaver (or preview any theme)
 theme-screensaver
-theme-screensaver kanagawa
+theme-screensaver nord
 ```

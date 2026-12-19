@@ -346,7 +346,7 @@ Window {
                             anchors.bottom: parent.bottom
                             anchors.margins: 12
                             radius: 6
-                            color: Qt.rgba(0, 0, 0, 0.6)
+                            color: Qt.alpha(root.previewTheme.bg_dark, 0.82)
                             implicitWidth: badgeRow.implicitWidth + 18
                             implicitHeight: badgeRow.implicitHeight + 10
 
