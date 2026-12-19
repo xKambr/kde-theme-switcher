@@ -154,31 +154,6 @@ Window {
                 });
             }
             particles = p;
-        } else if (activeId === "monokai-pro") {
-            var mcolors = [activePalette.red, activePalette.green, activePalette.yellow, activePalette.cyan, activePalette.purple];
-            for (i = 0; i < 45; i++) {
-                p.push({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    vy: 0.8 + Math.random() * 1.6,
-                    sz: 8 + Math.random() * 14,
-                    c: mcolors[i % mcolors.length]
-                });
-            }
-            particles = p;
-        } else if (activeId === "cyberpunk") {
-            var ccolors = [activePalette.red, activePalette.cyan, activePalette.yellow, activePalette.purple];
-            for (i = 0; i < 28; i++) {
-                p.push({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    bw: 60 + Math.random() * 220,
-                    bh: 3 + Math.random() * 7,
-                    vx: (Math.random() > 0.5 ? 1 : -1) * (2.5 + Math.random() * 5),
-                    c: ccolors[i % ccolors.length]
-                });
-            }
-            particles = p;
         } else if (activeId === "moonfly") {
             for (i = 0; i < 95; i++) {
                 p.push({
@@ -186,19 +161,6 @@ Window {
                     y: Math.random() * h,
                     r: 1 + Math.random() * 2.2,
                     phase: Math.random() * Math.PI * 2
-                });
-            }
-            particles = p;
-        } else if (activeId === "material-ocean") {
-            var ocolors = [activePalette.cyan, activePalette.blue, activePalette.purple, activePalette.green];
-            for (i = 0; i < 50; i++) {
-                p.push({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    vy: 0.5 + Math.random() * 1.1,
-                    r: 3 + Math.random() * 8,
-                    phase: Math.random() * Math.PI * 2,
-                    c: ocolors[i % ocolors.length]
                 });
             }
             particles = p;
@@ -484,46 +446,6 @@ Window {
                     ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "monokai-pro") {
-                for (i = 0; i < root.particles.length; i++) {
-                    var mp = root.particles[i];
-                    mp.y += mp.vy;
-                    if (mp.y > h + 20) {
-                        mp.y = -20;
-                        mp.x = Math.random() * w;
-                    }
-                    ctx.globalAlpha = 0.28;
-                    ctx.fillStyle = mp.c;
-                    ctx.fillRect(mp.x, mp.y, mp.sz, mp.sz);
-                }
-                ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "oxocarbon") {
-                var oxcolors = [root.activePalette.blue, root.activePalette.red, root.activePalette.cyan];
-                for (i = 0; i < 3; i++) {
-                    ctx.beginPath();
-                    for (var ox = 0; ox <= w; ox += 12) {
-                        var oy = h * 0.5 + Math.sin(ox * 0.012 + root.t * (2.0 + i * 0.6) + i) * (40 + i * 25)
-                               + Math.cos(ox * 0.025 - root.t * 1.5) * 18;
-                        if (ox === 0) ctx.moveTo(ox, oy);
-                        else ctx.lineTo(ox, oy);
-                    }
-                    ctx.globalAlpha = 0.35;
-                    ctx.strokeStyle = oxcolors[i];
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
-                }
-                ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "cyberpunk") {
-                for (i = 0; i < root.particles.length; i++) {
-                    var cp = root.particles[i];
-                    cp.x += cp.vx;
-                    if (cp.x > w + 50) cp.x = -cp.bw;
-                    if (cp.x + cp.bw < -50) cp.x = w + 20;
-                    ctx.globalAlpha = 0.32;
-                    ctx.fillStyle = cp.c;
-                    ctx.fillRect(cp.x, cp.y, cp.bw, cp.bh);
-                }
-                ctx.globalAlpha = 1.0;
             } else if (root.activeId === "moonfly") {
                 var mrad = 58 + Math.sin(root.t * 1.4) * 5;
                 ctx.globalAlpha = 0.14 + 0.05 * Math.sin(root.t * 1.4);
@@ -572,37 +494,6 @@ Window {
                     ctx.strokeStyle = i % 3 === 0 ? root.activePalette.yellow : (i % 2 === 0 ? root.activePalette.accent : root.activePalette.cyan);
                     ctx.lineWidth = 2.5;
                     ctx.beginPath(); ctx.moveTo(w * 0.5 - ow + ox, oy); ctx.lineTo(w * 0.5 + ow + ox, oy); ctx.stroke();
-                }
-                ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "material-ocean") {
-                for (i = 0; i < root.particles.length; i++) {
-                    var mo = root.particles[i];
-                    mo.y -= mo.vy;
-                    mo.x += Math.sin(root.t * 1.5 + mo.phase) * 0.3;
-                    if (mo.y < -20) {
-                        mo.y = h + 20;
-                        mo.x = Math.random() * w;
-                    }
-                    ctx.globalAlpha = 0.22;
-                    ctx.strokeStyle = mo.c;
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.arc(mo.x, mo.y, mo.r, 0, Math.PI * 2);
-                    ctx.stroke();
-                }
-                ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "gruvbox-light") {
-                var gcx = w * 0.5;
-                var gcy = h * 0.5;
-                var gcolors = [root.activePalette.yellow, root.activePalette.red, root.activePalette.green, root.activePalette.blue];
-                for (i = 0; i < 8; i++) {
-                    var ga = root.t * (i % 2 === 0 ? 0.3 : -0.25) + i * 0.6;
-                    ctx.globalAlpha = 0.22;
-                    ctx.strokeStyle = gcolors[i % gcolors.length];
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.arc(gcx, gcy, 90 + i * 38, ga, ga + Math.PI * 1.1);
-                    ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "one-dark") {

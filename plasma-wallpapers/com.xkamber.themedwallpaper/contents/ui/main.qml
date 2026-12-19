@@ -25,13 +25,9 @@ WallpaperItem {
         if (w <= 0 || h <= 0) return;
         var p = [];
         var i;
-        if (themeId === "tokyo-night" || themeId === "cyberpunk") {
+        if (themeId === "tokyo-night") {
             for (i = 0; i < 65; i++) {
                 p.push({ x: Math.random() * w, y: Math.random() * h, len: 18 + Math.random() * 36, spd: 5 + Math.random() * 7 });
-            }
-        } else if (themeId === "material-ocean") {
-            for (i = 0; i < 40; i++) {
-                p.push({ x: Math.random() * w, y: Math.random() * h, r: 2 + Math.random() * 6, spd: 0.5 + Math.random() * 1.1, ph: Math.random() * 6.28 });
             }
         } else {
             for (i = 0; i < 36; i++) {
@@ -134,7 +130,7 @@ WallpaperItem {
                     ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
-            } else if (root.themeId === "tokyo-night" || root.themeId === "cyberpunk") {
+            } else if (root.themeId === "tokyo-night") {
                 ctx.lineWidth = 1.5;
                 for (i = 0; i < root.particles.length; i++) {
                     var rn = root.particles[i];
@@ -161,16 +157,7 @@ WallpaperItem {
                 ctx.globalAlpha = 0.14; ctx.strokeStyle = root.yellowColor; ctx.lineWidth = 4;
                 ctx.beginPath(); ctx.arc(w * 0.5, h * 0.42, er, 0, Math.PI * 2); ctx.stroke();
                 ctx.globalAlpha = 1.0;
-            } else if (root.themeId === "material-ocean") {
-                for (i = 0; i < root.particles.length; i++) {
-                    var ob = root.particles[i];
-                    ob.y -= ob.spd;
-                    if (ob.y < -15) { ob.y = h + 15; ob.x = Math.random() * w; }
-                    ctx.globalAlpha = 0.22; ctx.strokeStyle = root.cyanColor; ctx.lineWidth = 1.5;
-                    ctx.beginPath(); ctx.arc(ob.x + Math.sin(root.t + ob.ph) * 4, ob.y, ob.r, 0, Math.PI * 2); ctx.stroke();
-                }
-                ctx.globalAlpha = 1.0;
-            } else if (root.themeId === "monokai-pro" || root.themeId === "one-dark" || root.themeId === "oxocarbon") {
+            } else if (root.themeId === "one-dark") {
                 for (i = 0; i < root.particles.length; i++) {
                     var gm = root.particles[i];
                     gm.x += gm.vx; gm.y += gm.vy;
@@ -183,20 +170,7 @@ WallpaperItem {
                 }
                 ctx.globalAlpha = 1.0;
             } else {
-                // Scenery themes: soft feathered radial-gradient mist/clouds + subtle fireflies/motes
-                for (i = 0; i < 5; i++) {
-                    var cx = ((root.t * (6 + i * 1.5) + i * 380) % (w + 520)) - 260;
-                    var cy = h * (0.15 + (i % 3) * 0.08);
-                    var cr = 130 + (i % 2) * 50;
-                    var cg = ctx.createRadialGradient(cx, cy, 8, cx, cy, cr);
-                    cg.addColorStop(0.0, "rgba(255, 255, 255, 0.055)");
-                    cg.addColorStop(0.5, "rgba(255, 255, 255, 0.022)");
-                    cg.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
-                    ctx.fillStyle = cg;
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-                    ctx.fill();
-                }
+                // Scenery themes: subtle fireflies/motes
                 for (i = 0; i < root.particles.length; i++) {
                     var ff = root.particles[i];
                     ff.x += ff.vx + Math.sin(root.t + ff.ph) * 0.2;

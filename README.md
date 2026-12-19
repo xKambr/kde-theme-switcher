@@ -2,7 +2,7 @@
 
 An Omarchy-inspired, full-system theme switcher for KDE Plasma 6 (Wayland), featuring a fullscreen translucent preview switcher, per-theme animated desktop wallpapers, per-theme lock screens, and a 60fps Omarchy-style screensaver.
 
-## Included Themes (20)
+## Included Themes (15)
 
 - **Tokyo Night** (`tokyo-night`)
 - **Catppuccin Mocha** (`catppuccin-mocha`)
@@ -17,13 +17,8 @@ An Omarchy-inspired, full-system theme switcher for KDE Plasma 6 (Wayland), feat
 - **Solarized Dark** (`solarized-dark`)
 - **Catppuccin Latte** (`catppuccin-latte`)
 - **Ayu Mirage** (`ayu-mirage`)
-- **Monokai Pro** (`monokai-pro`)
-- **Oxocarbon** (`oxocarbon`)
-- **Cyberpunk** (`cyberpunk`)
 - **Moonfly** (`moonfly`)
 - **Synthwave: Sunset Ocean** (`synthwave-ocean`)
-- **Material Ocean** (`material-ocean`)
-- **Gruvbox Light** (`gruvbox-light`)
 
 ## What Gets Themed
 
