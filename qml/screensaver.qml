@@ -44,6 +44,22 @@ Window {
             return "█▀▀ █▀█ █   █▀█ █▀█ █ ▀█ █▀▀ █▀▄\n▄▄█ █▄█ █▄▄ █▀█ █▀▄ █ █▄ ██▄ █▄▀";
         case "catppuccin-latte":
             return "█▀▀ █▀█ ▀█▀ █▀█ █▀█ █ █   █   █▀█ ▀█▀ ▀█▀ █▀▀\n█▄▄ █▀█  █  █▀▀ █▀▀ █▄█   █▄▄ █▀█  █   █  ██▄";
+        case "ayu-mirage":
+            return "█▀█ █▄█ █ █   █▀▄▀█ █ █▀█ █▀█ █▀▀ █▀▀\n█▀█  █  █▄█   █ ▀ █ █ █▀▄ █▀█ █▄█ ██▄";
+        case "monokai-pro":
+            return "█▀▄▀█ █▀█ █▄ █ █▀█ █▄▀ █▀█ █   █▀█ █▀█ █▀█\n█ ▀ █ █▄█ █ ▀█ █▄█ █ █ █▀█ █   █▀▀ █▀▄ █▄█";
+        case "oxocarbon":
+            return "█▀█ ▀▄▀ █▀█ █▀▀ █▀█ █▀█ █▄▄ █▀█ █▄ █\n█▄█ █ █ █▄█ █▄▄ █▀█ █▀▄ █▄█ █▄█ █ ▀█";
+        case "cyberpunk":
+            return "█▀▀ █▄█ █▄▄ █▀▀ █▀█ █▀█ █ █ █▄ █ █▄▀\n█▄▄  █  █▄█ ██▄ █▀▄ █▀▀ █▄█ █ ▀█ █ █";
+        case "moonfly":
+            return "█▀▄▀█ █▀█ █▀█ █▄ █ █▀▀ █   █▄█\n█ ▀ █ █▄█ █▄█ █ ▀█ █▀  █▄▄  █ ";
+        case "synthwave-84":
+            return "█▀▀ █▄█ █▄ █ ▀█▀ █ █ █ █ █ █▀█ █ █ █▀▀   ▄▀▀ █ █\n▄▄█  █  █ ▀█  █  █▀█ ▀▄▀▄▀ █▀█ ▀▄▀ ██▄   █▄█ ▀▀█";
+        case "material-ocean":
+            return "█▀▄▀█ █▀█ ▀█▀ █▀▀ █▀█ █ █▀█ █   █▀█ █▀▀ █▀▀ █▀█ █▄ █\n█ ▀ █ █▀█  █  ██▄ █▀▄ █ █▀█ █▄▄ █▄█ █▄▄ ██▄ █▀█ █ ▀█";
+        case "gruvbox-light":
+            return "█▀▀ █▀█ █ █ █ █ █▄▄ █▀█ ▀▄▀   █   █ █▀▀ █ █ ▀█▀\n█▄█ █▀▄ █▄█ ▀▄▀ █▄█ █▄█ █ █   █▄▄ █ █▄█ █▀█  █ ";
         default:
             return activePalette.name.toUpperCase();
         }
@@ -102,17 +118,78 @@ Window {
                 });
             }
             particles = p;
-        } else if (activeId === "everforest" || activeId === "catppuccin-latte") {
+        } else if (activeId === "everforest") {
             var ecolors = [activePalette.accent, activePalette.green, activePalette.cyan, activePalette.yellow];
-            for (i = 0; i < 48; i++) {
+            for (i = 0; i < 42; i++) {
                 p.push({
                     x: Math.random() * w,
                     y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.45,
-                    vy: -0.25 - Math.random() * 0.45,
-                    r: 3 + Math.random() * 10,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: -0.25 - Math.random() * 0.4,
+                    r: 2.5 + Math.random() * 4.5,
                     phase: Math.random() * Math.PI * 2,
                     c: ecolors[i % ecolors.length]
+                });
+            }
+            particles = p;
+        } else if (activeId === "catppuccin-latte") {
+            var lcolors = [activePalette.accent, activePalette.blue, activePalette.purple, activePalette.cyan];
+            for (i = 0; i < 16; i++) {
+                p.push({
+                    x: Math.random() * w,
+                    y: (i / 16) * h,
+                    vx: 0.35 + Math.random() * 0.5,
+                    rw: 140 + Math.random() * 180,
+                    rh: 36 + Math.random() * 28,
+                    c: lcolors[i % lcolors.length]
+                });
+            }
+            particles = p;
+        } else if (activeId === "monokai-pro") {
+            var mcolors = [activePalette.red, activePalette.green, activePalette.yellow, activePalette.cyan, activePalette.purple];
+            for (i = 0; i < 45; i++) {
+                p.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vy: 0.8 + Math.random() * 1.6,
+                    sz: 8 + Math.random() * 14,
+                    c: mcolors[i % mcolors.length]
+                });
+            }
+            particles = p;
+        } else if (activeId === "cyberpunk") {
+            var ccolors = [activePalette.red, activePalette.cyan, activePalette.yellow, activePalette.purple];
+            for (i = 0; i < 28; i++) {
+                p.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    bw: 60 + Math.random() * 220,
+                    bh: 3 + Math.random() * 7,
+                    vx: (Math.random() > 0.5 ? 1 : -1) * (2.5 + Math.random() * 5),
+                    c: ccolors[i % ccolors.length]
+                });
+            }
+            particles = p;
+        } else if (activeId === "moonfly") {
+            for (i = 0; i < 95; i++) {
+                p.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: 1 + Math.random() * 2.2,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+            particles = p;
+        } else if (activeId === "material-ocean") {
+            var ocolors = [activePalette.cyan, activePalette.blue, activePalette.purple, activePalette.green];
+            for (i = 0; i < 50; i++) {
+                p.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vy: 0.5 + Math.random() * 1.1,
+                    r: 3 + Math.random() * 8,
+                    phase: Math.random() * Math.PI * 2,
+                    c: ocolors[i % ocolors.length]
                 });
             }
             particles = p;
@@ -289,7 +366,20 @@ Window {
                     ctx.fill();
                 }
                 ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "everforest" || root.activeId === "catppuccin-latte") {
+            } else if (root.activeId === "everforest") {
+                for (i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, h);
+                    for (var ex = 0; ex <= w; ex += 24) {
+                        var ey = h * (0.66 + i * 0.1) + Math.sin(ex * 0.008 + root.t * 0.4 + i) * 22;
+                        ctx.lineTo(ex, ey);
+                    }
+                    ctx.lineTo(w, h);
+                    ctx.closePath();
+                    ctx.globalAlpha = 0.25;
+                    ctx.fillStyle = i % 2 === 0 ? root.activePalette.surface : root.activePalette.bg_dark;
+                    ctx.fill();
+                }
                 for (i = 0; i < root.particles.length; i++) {
                     var ep = root.particles[i];
                     ep.x += ep.vx + Math.sin(root.t * 1.2 + ep.phase) * 0.35;
@@ -298,24 +388,189 @@ Window {
                         ep.y = h + 20;
                         ep.x = Math.random() * w;
                     }
-                    ctx.globalAlpha = 0.18 + 0.18 * Math.sin(root.t * 1.8 + ep.phase);
+                    ctx.globalAlpha = 0.25 + 0.25 * Math.sin(root.t * 1.8 + ep.phase);
                     ctx.fillStyle = ep.c;
                     ctx.beginPath();
                     ctx.arc(ep.x, ep.y, ep.r, 0, Math.PI * 2);
                     ctx.fill();
                 }
                 ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "dracula" || root.activeId === "solarized-dark") {
-                var rcx = w * 0.5;
-                var rcy = h * 0.5;
-                var rcolors = [root.activePalette.accent, root.activePalette.purple, root.activePalette.cyan, root.activePalette.yellow];
-                for (i = 0; i < 6; i++) {
-                    var rad = ((root.t * 45 + i * 90) % 540) + 40;
-                    ctx.globalAlpha = Math.max(0.03, 0.25 * (1.0 - rad / 580));
-                    ctx.strokeStyle = rcolors[i % rcolors.length];
-                    ctx.lineWidth = 2;
+            } else if (root.activeId === "catppuccin-latte") {
+                for (i = 0; i < root.particles.length; i++) {
+                    var lc = root.particles[i];
+                    lc.x += lc.vx;
+                    if (lc.x - lc.rw > w) lc.x = -lc.rw;
+                    ctx.globalAlpha = 0.12;
+                    ctx.fillStyle = lc.c;
                     ctx.beginPath();
-                    ctx.arc(rcx, rcy, rad, 0, Math.PI * 2);
+                    ctx.roundedRect(lc.x, lc.y, lc.rw, lc.rh, lc.rh / 2, lc.rh / 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "dracula") {
+                var dhy = h * 0.56;
+                ctx.globalAlpha = 0.16;
+                ctx.fillStyle = root.activePalette.purple;
+                ctx.beginPath();
+                ctx.arc(w * 0.5, dhy - 70, 90, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = root.activePalette.accent;
+                ctx.lineWidth = 1.5;
+                ctx.globalAlpha = 0.22;
+                for (i = -10; i <= 10; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(w * 0.5 + i * 24, dhy);
+                    ctx.lineTo(w * 0.5 + i * 110, h);
+                    ctx.stroke();
+                }
+                for (i = 0; i < 8; i++) {
+                    var dprog = ((root.t * 0.35 + i / 8) % 1.0);
+                    var dgy = dhy + dprog * dprog * (h - dhy);
+                    ctx.beginPath();
+                    ctx.moveTo(0, dgy);
+                    ctx.lineTo(w, dgy);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "solarized-dark") {
+                var scx = w * 0.5;
+                var scy = h * 0.5;
+                var scolors = [root.activePalette.yellow, root.activePalette.cyan, root.activePalette.blue, root.activePalette.green];
+                for (i = 0; i < 4; i++) {
+                    var srx = 140 + i * 75;
+                    var sry = 55 + i * 30;
+                    ctx.globalAlpha = 0.24;
+                    ctx.strokeStyle = scolors[i];
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.ellipse(scx - srx, scy - sry, srx * 2, sry * 2);
+                    ctx.stroke();
+                    var ang = root.t * (0.7 - i * 0.12) + i * 1.5;
+                    var px = scx + Math.cos(ang) * srx;
+                    var py = scy + Math.sin(ang) * sry;
+                    ctx.globalAlpha = 0.75;
+                    ctx.fillStyle = scolors[i];
+                    ctx.beginPath();
+                    ctx.arc(px, py, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "ayu-mirage") {
+                var acolors = [root.activePalette.yellow, root.activePalette.blue, root.activePalette.cyan, root.activePalette.red];
+                for (i = 0; i < 10; i++) {
+                    ctx.beginPath();
+                    var ay0 = h * (0.12 + i * 0.085);
+                    for (var ax = 0; ax <= w; ax += 20) {
+                        var ay = ay0 + Math.sin(ax * 0.01 + root.t * 1.6 + i * 0.7) * 14;
+                        if (ax === 0) ctx.moveTo(ax, ay);
+                        else ctx.lineTo(ax, ay);
+                    }
+                    ctx.globalAlpha = 0.22;
+                    ctx.strokeStyle = acolors[i % acolors.length];
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "monokai-pro") {
+                for (i = 0; i < root.particles.length; i++) {
+                    var mp = root.particles[i];
+                    mp.y += mp.vy;
+                    if (mp.y > h + 20) {
+                        mp.y = -20;
+                        mp.x = Math.random() * w;
+                    }
+                    ctx.globalAlpha = 0.28;
+                    ctx.fillStyle = mp.c;
+                    ctx.fillRect(mp.x, mp.y, mp.sz, mp.sz);
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "oxocarbon") {
+                var oxcolors = [root.activePalette.blue, root.activePalette.red, root.activePalette.cyan];
+                for (i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    for (var ox = 0; ox <= w; ox += 12) {
+                        var oy = h * 0.5 + Math.sin(ox * 0.012 + root.t * (2.0 + i * 0.6) + i) * (40 + i * 25)
+                               + Math.cos(ox * 0.025 - root.t * 1.5) * 18;
+                        if (ox === 0) ctx.moveTo(ox, oy);
+                        else ctx.lineTo(ox, oy);
+                    }
+                    ctx.globalAlpha = 0.35;
+                    ctx.strokeStyle = oxcolors[i];
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "cyberpunk") {
+                for (i = 0; i < root.particles.length; i++) {
+                    var cp = root.particles[i];
+                    cp.x += cp.vx;
+                    if (cp.x > w + 50) cp.x = -cp.bw;
+                    if (cp.x + cp.bw < -50) cp.x = w + 20;
+                    ctx.globalAlpha = 0.32;
+                    ctx.fillStyle = cp.c;
+                    ctx.fillRect(cp.x, cp.y, cp.bw, cp.bh);
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "moonfly") {
+                ctx.globalAlpha = 0.14;
+                ctx.fillStyle = root.activePalette.blue;
+                ctx.beginPath();
+                ctx.arc(w * 0.82, h * 0.22, 58, 0, Math.PI * 2);
+                ctx.fill();
+                for (i = 0; i < root.particles.length; i++) {
+                    var mf = root.particles[i];
+                    ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(root.t * 1.4 + mf.phase));
+                    ctx.fillStyle = i % 4 === 0 ? root.activePalette.cyan : root.activePalette.fg;
+                    ctx.beginPath();
+                    ctx.arc(mf.x, mf.y, mf.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "synthwave-84") {
+                var swy = h * 0.52;
+                ctx.fillStyle = root.activePalette.accent;
+                for (i = 0; i < 6; i++) {
+                    ctx.globalAlpha = 0.18 - i * 0.02;
+                    ctx.fillRect(w * 0.5 - 110, swy - 130 + i * 22, 220, 14 - i);
+                }
+                ctx.strokeStyle = root.activePalette.cyan;
+                ctx.lineWidth = 1.5;
+                ctx.globalAlpha = 0.24;
+                for (i = -8; i <= 8; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(w * 0.5 + i * 28, swy);
+                    ctx.lineTo(w * 0.5 + i * 120, h);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "material-ocean") {
+                for (i = 0; i < root.particles.length; i++) {
+                    var mo = root.particles[i];
+                    mo.y -= mo.vy;
+                    mo.x += Math.sin(root.t * 1.5 + mo.phase) * 0.3;
+                    if (mo.y < -20) {
+                        mo.y = h + 20;
+                        mo.x = Math.random() * w;
+                    }
+                    ctx.globalAlpha = 0.22;
+                    ctx.strokeStyle = mo.c;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(mo.x, mo.y, mo.r, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "gruvbox-light") {
+                var gcx = w * 0.5;
+                var gcy = h * 0.5;
+                var gcolors = [root.activePalette.yellow, root.activePalette.red, root.activePalette.green, root.activePalette.blue];
+                for (i = 0; i < 8; i++) {
+                    var ga = root.t * (i % 2 === 0 ? 0.3 : -0.25) + i * 0.6;
+                    ctx.globalAlpha = 0.22;
+                    ctx.strokeStyle = gcolors[i % gcolors.length];
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(gcx, gcy, 90 + i * 38, ga, ga + Math.PI * 1.1);
                     ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
