@@ -11,6 +11,11 @@ An Omarchy-inspired animated theme switcher and theme-specific screensaver for K
 - **Rosé Pine** (`rose-pine`) — Drifting twilight fireflies screensaver
 - **Kanagawa** (`kanagawa`) — Flowing ukiyo-e waves screensaver
 - **CachyOS Default** (`cachyos`) — Emerald/teal starfield warp screensaver
+- **Everforest Dark** (`everforest`) — Drifting forest fireflies screensaver
+- **Dracula** (`dracula`) — Pulsing synthwave rings screensaver
+- **One Dark** (`one-dark`) — Connected constellation nodes screensaver
+- **Solarized Dark** (`solarized-dark`) — Orbiting solar corona rings screensaver
+- **Catppuccin Latte** (`catppuccin-latte`) — Floating pastel morning orbs screensaver
 
 ## What Gets Themed
 

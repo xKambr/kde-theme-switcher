@@ -34,6 +34,16 @@ Window {
             return "█▄▀ █▀█ █▄ █ █▀█ █▀▀ █▀█ █ █ █ █▀█\n█ █ █▀█ █ ▀█ █▀█ █▄█ █▀█ ▀▄▀▄▀ █▀█";
         case "cachyos":
             return "█▀▀ █▀█ █▀▀ █ █ █▄█ █▀█ █▀▀\n█▄▄ █▀█ █▄▄ █▀█  █  █▄█ ▄▄█";
+        case "everforest":
+            return "█▀▀ █ █ █▀▀ █▀█ █▀▀ █▀█ █▀█ █▀▀ █▀▀ ▀█▀\n██▄ ▀▄▀ ██▄ █▀▄ █▀  █▄█ █▀▄ ██▄ ▄▄█  █ ";
+        case "dracula":
+            return "█▀▄ █▀█ █▀█ █▀▀ █ █ █   █▀█\n█▄▀ █▀▄ █▀█ █▄▄ █▄█ █▄▄ █▀█";
+        case "one-dark":
+            return "█▀█ █▄ █ █▀▀   █▀▄ █▀█ █▀█ █▄▀\n█▄█ █ ▀█ ██▄   █▄▀ █▀█ █▀▄ █ █";
+        case "solarized-dark":
+            return "█▀▀ █▀█ █   █▀█ █▀█ █ ▀█ █▀▀ █▀▄\n▄▄█ █▄█ █▄▄ █▀█ █▀▄ █ █▄ ██▄ █▄▀";
+        case "catppuccin-latte":
+            return "█▀▀ █▀█ ▀█▀ █▀█ █▀█ █ █   █   █▀█ ▀█▀ ▀█▀ █▀▀\n█▄▄ █▀█  █  █▀▀ █▀▀ █▄█   █▄▄ █▀█  █   █  ██▄";
         default:
             return activePalette.name.toUpperCase();
         }
@@ -89,6 +99,30 @@ Window {
                     x: (Math.random() - 0.5) * w,
                     y: (Math.random() - 0.5) * h,
                     z: Math.random() * w
+                });
+            }
+            particles = p;
+        } else if (activeId === "everforest" || activeId === "catppuccin-latte") {
+            var ecolors = [activePalette.accent, activePalette.green, activePalette.cyan, activePalette.yellow];
+            for (i = 0; i < 48; i++) {
+                p.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: -0.25 - Math.random() * 0.45,
+                    r: 3 + Math.random() * 10,
+                    phase: Math.random() * Math.PI * 2,
+                    c: ecolors[i % ecolors.length]
+                });
+            }
+            particles = p;
+        } else if (activeId === "one-dark") {
+            for (i = 0; i < 36; i++) {
+                p.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.7,
+                    vy: (Math.random() - 0.5) * 0.7
                 });
             }
             particles = p;
@@ -253,6 +287,64 @@ Window {
                     ctx.beginPath();
                     ctx.arc(sx, sy, sz, 0, Math.PI * 2);
                     ctx.fill();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "everforest" || root.activeId === "catppuccin-latte") {
+                for (i = 0; i < root.particles.length; i++) {
+                    var ep = root.particles[i];
+                    ep.x += ep.vx + Math.sin(root.t * 1.2 + ep.phase) * 0.35;
+                    ep.y += ep.vy;
+                    if (ep.y < -20) {
+                        ep.y = h + 20;
+                        ep.x = Math.random() * w;
+                    }
+                    ctx.globalAlpha = 0.18 + 0.18 * Math.sin(root.t * 1.8 + ep.phase);
+                    ctx.fillStyle = ep.c;
+                    ctx.beginPath();
+                    ctx.arc(ep.x, ep.y, ep.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "dracula" || root.activeId === "solarized-dark") {
+                var rcx = w * 0.5;
+                var rcy = h * 0.5;
+                var rcolors = [root.activePalette.accent, root.activePalette.purple, root.activePalette.cyan, root.activePalette.yellow];
+                for (i = 0; i < 6; i++) {
+                    var rad = ((root.t * 45 + i * 90) % 540) + 40;
+                    ctx.globalAlpha = Math.max(0.03, 0.25 * (1.0 - rad / 580));
+                    ctx.strokeStyle = rcolors[i % rcolors.length];
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(rcx, rcy, rad, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.activeId === "one-dark") {
+                ctx.strokeStyle = root.activePalette.accent;
+                ctx.fillStyle = root.activePalette.cyan;
+                for (i = 0; i < root.particles.length; i++) {
+                    var n1 = root.particles[i];
+                    n1.x += n1.vx;
+                    n1.y += n1.vy;
+                    if (n1.x < 0 || n1.x > w) n1.vx *= -1;
+                    if (n1.y < 0 || n1.y > h) n1.vy *= -1;
+                    ctx.globalAlpha = 0.45;
+                    ctx.beginPath();
+                    ctx.arc(n1.x, n1.y, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    for (j = i + 1; j < root.particles.length; j++) {
+                        var n2 = root.particles[j];
+                        var dx = n1.x - n2.x;
+                        var dy = n1.y - n2.y;
+                        var dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 150) {
+                            ctx.globalAlpha = (1.0 - dist / 150) * 0.22;
+                            ctx.beginPath();
+                            ctx.moveTo(n1.x, n1.y);
+                            ctx.lineTo(n2.x, n2.y);
+                            ctx.stroke();
+                        }
+                    }
                 }
                 ctx.globalAlpha = 1.0;
             }
