@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="ThemeId" type="String">
+      <default>tokyo-night</default>
+    </entry>
+    <entry name="WallpaperPath" type="String">
+      <default></default>
+    </entry>
+    <entry name="AccentColor" type="String">
+      <default>#7aa2f7</default>
+    </entry>
+    <entry name="BgColor" type="String">
+      <default>#1a1b26</default>
+    </entry>
+    <entry name="CyanColor" type="String">
+      <default>#7dcfff</default>
+    </entry>
+    <entry name="PurpleColor" type="String">
+      <default>#bb9af7</default>
+    </entry>
+    <entry name="YellowColor" type="String">
+      <default>#e0af68</default>
+    </entry>
+  </group>
+</kcfg>

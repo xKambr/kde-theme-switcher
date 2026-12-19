@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "xkamber"
+            }
+        ],
+        "Description": "Theme-aware animated atmospheric wallpaper for KDE Plasma 6",
+        "Id": "com.xkamber.themedwallpaper",
+        "Name": "Themed Animated Wallpaper",
+        "Version": "1.0"
+    }
+}

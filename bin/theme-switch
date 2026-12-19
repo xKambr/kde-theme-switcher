@@ -368,35 +368,26 @@ theme[upload_end]="{t['yellow']}"
 
 
 def apply_wallpaper(t: dict) -> None:
-    plugin = t.get("wallpaper_plugin", "")
-    if plugin:
-        script = (
-            'var allDesktops = desktops();'
-            'for (var i = 0; i < allDesktops.length; i++) {'
-            '  var d = allDesktops[i];'
-            f'  d.wallpaperPlugin = "{plugin}";'
-            '}'
-        )
-        subprocess.run(
-            ["qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script],
-            check=False,
-        )
-        return
     wp = t.get("wallpaper", "")
-    if wp and Path(wp).exists():
-        script = (
-            'var allDesktops = desktops();'
-            'for (var i = 0; i < allDesktops.length; i++) {'
-            '  var d = allDesktops[i];'
-            '  d.wallpaperPlugin = "org.kde.image";'
-            '  d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];'
-            f'  d.writeConfig("Image", "file://{wp}");'
-            '}'
-        )
-        subprocess.run(
-            ["qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script],
-            check=False,
-        )
+    script = (
+        'var allDesktops = desktops();'
+        'for (var i = 0; i < allDesktops.length; i++) {'
+        '  var d = allDesktops[i];'
+        '  d.wallpaperPlugin = "com.xkamber.themedwallpaper";'
+        '  d.currentConfigGroup = ["Wallpaper", "com.xkamber.themedwallpaper", "General"];'
+        f'  d.writeConfig("ThemeId", "{t["id"]}");'
+        f'  d.writeConfig("WallpaperPath", "{wp}");'
+        f'  d.writeConfig("AccentColor", "{t["accent"]}");'
+        f'  d.writeConfig("BgColor", "{t["bg"]}");'
+        f'  d.writeConfig("CyanColor", "{t["cyan"]}");'
+        f'  d.writeConfig("PurpleColor", "{t["purple"]}");'
+        f'  d.writeConfig("YellowColor", "{t["yellow"]}");'
+        '}'
+    )
+    subprocess.run(
+        ["qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script],
+        check=False,
+    )
 
 
 def apply_lockscreen(t: dict) -> None:
