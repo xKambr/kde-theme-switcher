@@ -268,16 +268,6 @@ Window {
                         ctx.fillText(ch, s.x, cy);
                     }
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "catppuccin-mocha") {
                 for (i = 0; i < root.particles.length; i++) {
@@ -294,16 +284,6 @@ Window {
                     ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "nord") {
                 var bands = [root.activePalette.accent, root.activePalette.green, root.activePalette.blue, root.activePalette.purple];
@@ -322,16 +302,6 @@ Window {
                     ctx.fillStyle = bands[i];
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "gruvbox-dark") {
                 ctx.strokeStyle = root.activePalette.surface;
@@ -355,16 +325,6 @@ Window {
                     ctx.lineTo(gx + offset, h);
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "rose-pine") {
                 for (i = 0; i < root.particles.length; i++) {
@@ -381,16 +341,6 @@ Window {
                     ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "kanagawa") {
                 var wcolors = [root.activePalette.surface, root.activePalette.selection, root.activePalette.blue, root.activePalette.cyan];
@@ -407,16 +357,6 @@ Window {
                     ctx.fillStyle = wcolors[i];
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "cachyos") {
                 var cx = w * 0.5;
@@ -438,16 +378,6 @@ Window {
                     ctx.arc(sx, sy, sz, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "everforest") {
                 for (i = 0; i < 3; i++) {
@@ -477,16 +407,6 @@ Window {
                     ctx.arc(ep.x, ep.y, ep.r, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "catppuccin-latte") {
                 for (i = 0; i < root.particles.length; i++) {
@@ -499,16 +419,6 @@ Window {
                     ctx.roundedRect(lc.x, lc.y, lc.rw, lc.rh, lc.rh / 2, lc.rh / 2);
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "dracula") {
                 var dhy = h * 0.56;
@@ -534,16 +444,6 @@ Window {
                     ctx.lineTo(w, dgy);
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "solarized-dark") {
                 var scx = w * 0.5;
@@ -567,16 +467,6 @@ Window {
                     ctx.arc(px, py, 5, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "ayu-mirage") {
                 var acolors = [root.activePalette.yellow, root.activePalette.blue, root.activePalette.cyan, root.activePalette.red];
@@ -593,16 +483,6 @@ Window {
                     ctx.lineWidth = 2.5;
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "monokai-pro") {
                 for (i = 0; i < root.particles.length; i++) {
@@ -616,16 +496,6 @@ Window {
                     ctx.fillStyle = mp.c;
                     ctx.fillRect(mp.x, mp.y, mp.sz, mp.sz);
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "oxocarbon") {
                 var oxcolors = [root.activePalette.blue, root.activePalette.red, root.activePalette.cyan];
@@ -642,16 +512,6 @@ Window {
                     ctx.lineWidth = 2;
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "cyberpunk") {
                 for (i = 0; i < root.particles.length; i++) {
@@ -663,16 +523,6 @@ Window {
                     ctx.fillStyle = cp.c;
                     ctx.fillRect(cp.x, cp.y, cp.bw, cp.bh);
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "moonfly") {
                 var mrad = 58 + Math.sin(root.t * 1.4) * 5;
@@ -702,16 +552,6 @@ Window {
                     ctx.lineTo(sx0 - 70, sy0 - 35);
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "synthwave-84") {
                 var swy = h * 0.56;
@@ -814,16 +654,6 @@ Window {
                     ctx.arc(mo.x, mo.y, mo.r, 0, Math.PI * 2);
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "gruvbox-light") {
                 var gcx = w * 0.5;
@@ -838,16 +668,6 @@ Window {
                     ctx.arc(gcx, gcy, 90 + i * 38, ga, ga + Math.PI * 1.1);
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "one-dark") {
                 ctx.strokeStyle = root.activePalette.accent;
@@ -876,16 +696,6 @@ Window {
                         }
                     }
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
-                ctx.stroke();
                 ctx.globalAlpha = 1.0;
             }
         }
