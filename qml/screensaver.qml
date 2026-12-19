@@ -626,9 +626,10 @@ Window {
         color: root.activePalette.accent
         font.family: "monospace"
         font.pixelSize: 12
-        font.letterSpacing: 1.5
+        font.letterSpacing: 3.0
         lineHeight: 0.92
         font.bold: true
+        transform: Scale { xScale: 1.2; yScale: 1.0 }
         horizontalAlignment: Text.AlignLeft
 
         SequentialAnimation on opacity {
