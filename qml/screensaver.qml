@@ -620,10 +620,13 @@ Window {
         anchors.left: parent.left
         anchors.topMargin: 36
         anchors.leftMargin: 42
+        width: parent.width - 84
+        wrapMode: Text.NoWrap
         text: root.renderAscii(root.activeUser)
         color: root.activePalette.accent
         font.family: "monospace"
-        font.pixelSize: 11
+        font.pixelSize: 12
+        font.letterSpacing: 1.5
         lineHeight: 0.92
         font.bold: true
         horizontalAlignment: Text.AlignLeft
@@ -636,12 +639,15 @@ Window {
     }
 
     Column {
-        anchors.centerIn: parent
-        spacing: 18
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 42
+        anchors.bottomMargin: 36
+        spacing: 8
 
         Text {
             id: clockText
-            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.right: parent.right
             text: Qt.formatTime(new Date(), "HH:mm:ss")
             color: root.activePalette.fg
             font.family: "monospace"
@@ -651,7 +657,7 @@ Window {
 
         Text {
             id: dateText
-            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.right: parent.right
             text: Qt.formatDate(new Date(), "dddd, MMMM d") + "  ·  " + root.activePalette.name
             color: root.activePalette.fg_dim
             font.family: "monospace"
