@@ -119,24 +119,51 @@ WallpaperItem {
                     ctx.fillStyle = i % 2 === 0 ? "#00f0ff" : "#ff2a85";
                     ctx.fillRect(i * bw + 2, hy - bh, bw - 4, bh);
                 }
-                ctx.globalAlpha = 0.95;
-                ctx.fillStyle = "#0e0522";
-                ctx.beginPath();
-                ctx.moveTo(0, hy); ctx.lineTo(w * 0.14, hy - 85); ctx.lineTo(w * 0.28, hy - 22);
-                ctx.lineTo(w * 0.42, hy - 100); ctx.lineTo(w * 0.56, hy - 30); ctx.lineTo(w * 0.72, hy - 92);
-                ctx.lineTo(w * 0.86, hy - 32); ctx.lineTo(w, hy); ctx.closePath();
-                ctx.fill();
-                ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 2; ctx.stroke();
-                ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.42;
+                // Cyberpunk 198X megacity skyline
+                for (i = 0; i < 28; i++) {
+                    var bx = i * (w / 28);
+                    var bw = (w / 28) - 3;
+                    var bh = (35 + ((i * 97) % 110)) * (i >= 11 && i <= 16 ? 0.5 : 1.0);
+                    ctx.globalAlpha = 0.95;
+                    ctx.fillStyle = "#0b041c";
+                    ctx.fillRect(bx, hy - bh, bw, bh);
+                    ctx.strokeStyle = i % 2 === 0 ? "#00f0ff" : "#ff2a85";
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(bx, hy - bh, bw, 1);
+                }
+                // Perspective grid + Turbo Chase 4-lane highway
+                ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 1; ctx.globalAlpha = 0.25;
                 for (i = -14; i <= 14; i++) {
-                    ctx.beginPath(); ctx.moveTo(w * 0.5 + i * 28, hy); ctx.lineTo(w * 0.5 + i * 160, h); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(w * 0.5 + i * 28, hy); ctx.lineTo(w * 0.5 + i * 165, h); ctx.stroke();
                 }
                 ctx.strokeStyle = "#ff2a85";
-                for (i = 0; i < 10; i++) {
-                    var prog = ((root.t * 0.5 + i / 10) % 1.0);
+                for (i = 0; i < 8; i++) {
+                    var prog = ((root.t * 0.65 + i / 8) % 1.0);
                     var gy = hy + prog * prog * (h - hy);
-                    ctx.globalAlpha = 0.2 + prog * 0.45;
+                    ctx.globalAlpha = 0.15 + prog * 0.35;
                     ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+                }
+                // Highway asphalt + glowing cyan guardrails + rushing gold dashed center line
+                ctx.globalAlpha = 0.92;
+                ctx.fillStyle = "#100822";
+                ctx.beginPath();
+                ctx.moveTo(w * 0.5 - 32, hy); ctx.lineTo(w * 0.5 + 32, hy);
+                ctx.lineTo(w * 0.5 + w * 0.28, h); ctx.lineTo(w * 0.5 - w * 0.28, h);
+                ctx.closePath(); ctx.fill();
+                ctx.globalAlpha = 0.85; ctx.strokeStyle = "#00f0ff"; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(w * 0.5 - 32, hy); ctx.lineTo(w * 0.5 - w * 0.28, h);
+                ctx.moveTo(w * 0.5 + 32, hy); ctx.lineTo(w * 0.5 + w * 0.28, h);
+                ctx.stroke();
+                ctx.strokeStyle = "#ffdd00"; ctx.lineWidth = 3;
+                for (i = 0; i < 7; i++) {
+                    var dp0 = ((root.t * 0.85 + i / 7) % 1.0);
+                    var dp1 = Math.min(1.0, dp0 + 0.06);
+                    ctx.globalAlpha = 0.3 + dp0 * 0.6;
+                    ctx.beginPath();
+                    ctx.moveTo(w * 0.5, hy + dp0 * dp0 * (h - hy));
+                    ctx.lineTo(w * 0.5, hy + dp1 * dp1 * (h - hy));
+                    ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
             } else if (root.themeId === "tokyo-night" || root.themeId === "cyberpunk") {
@@ -188,14 +215,18 @@ WallpaperItem {
                 }
                 ctx.globalAlpha = 1.0;
             } else {
-                // Scenery themes: slow-drifting translucent clouds + subtle fireflies/motes
-                for (i = 0; i < 6; i++) {
-                    var cx = ((root.t * (10 + i * 2.5) + i * 320) % (w + 360)) - 180;
-                    var cy = h * (0.14 + (i % 3) * 0.09);
-                    ctx.globalAlpha = 0.06;
-                    ctx.fillStyle = "#ffffff";
+                // Scenery themes: soft feathered radial-gradient mist/clouds + subtle fireflies/motes
+                for (i = 0; i < 5; i++) {
+                    var cx = ((root.t * (6 + i * 1.5) + i * 380) % (w + 520)) - 260;
+                    var cy = h * (0.15 + (i % 3) * 0.08);
+                    var cr = 130 + (i % 2) * 50;
+                    var cg = ctx.createRadialGradient(cx, cy, 8, cx, cy, cr);
+                    cg.addColorStop(0.0, "rgba(255, 255, 255, 0.055)");
+                    cg.addColorStop(0.5, "rgba(255, 255, 255, 0.022)");
+                    cg.addColorStop(1.0, "rgba(255, 255, 255, 0.0)");
+                    ctx.fillStyle = cg;
                     ctx.beginPath();
-                    ctx.roundedRect(cx, cy, 240 + (i % 2) * 80, 46, 23, 23);
+                    ctx.arc(cx, cy, cr, 0, Math.PI * 2);
                     ctx.fill();
                 }
                 for (i = 0; i < root.particles.length; i++) {

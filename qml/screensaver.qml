@@ -590,27 +590,22 @@ Window {
                     ctx.fillStyle = i % 2 === 0 ? root.activePalette.cyan : root.activePalette.accent;
                     ctx.fillRect(i * eqW + 3, swy - eqH, eqW - 6, eqH);
                 }
-                // Neon-rimmed mountain horizon
-                ctx.globalAlpha = 0.9;
-                ctx.fillStyle = root.activePalette.bg_dark;
-                ctx.beginPath();
-                ctx.moveTo(0, swy);
-                ctx.lineTo(w * 0.14, swy - 68);
-                ctx.lineTo(w * 0.28, swy - 18);
-                ctx.lineTo(w * 0.42, swy - 82);
-                ctx.lineTo(w * 0.56, swy - 24);
-                ctx.lineTo(w * 0.72, swy - 74);
-                ctx.lineTo(w * 0.86, swy - 28);
-                ctx.lineTo(w, swy);
-                ctx.closePath();
-                ctx.fill();
-                ctx.strokeStyle = root.activePalette.cyan;
-                ctx.lineWidth = 2;
-                ctx.stroke();
-                // Fast-scrolling 3D perspective laser grid
+                // Cyberpunk 198X megacity skyline
+                for (i = 0; i < 28; i++) {
+                    var cbx = i * (w / 28);
+                    var cbw = (w / 28) - 3;
+                    var cbh = (35 + ((i * 97) % 110)) * (i >= 11 && i <= 16 ? 0.5 : 1.0);
+                    ctx.globalAlpha = 0.95;
+                    ctx.fillStyle = root.activePalette.bg_dark;
+                    ctx.fillRect(cbx, swy - cbh, cbw, cbh);
+                    ctx.strokeStyle = i % 2 === 0 ? root.activePalette.cyan : root.activePalette.accent;
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(cbx, swy - cbh, cbw, 1);
+                }
+                // Fast-scrolling 3D perspective laser grid + Turbo Chase highway
                 ctx.strokeStyle = root.activePalette.cyan;
                 ctx.lineWidth = 1.5;
-                ctx.globalAlpha = 0.35;
+                ctx.globalAlpha = 0.25;
                 for (i = -12; i <= 12; i++) {
                     ctx.beginPath();
                     ctx.moveTo(w * 0.5 + i * 28, swy);
@@ -621,22 +616,37 @@ Window {
                 for (i = 0; i < 10; i++) {
                     var sprog = ((root.t * 0.6 + i / 10) % 1.0);
                     var sgy = swy + sprog * sprog * (h - swy);
-                    ctx.globalAlpha = 0.18 + sprog * 0.32;
+                    ctx.globalAlpha = 0.15 + sprog * 0.30;
                     ctx.beginPath();
                     ctx.moveTo(0, sgy);
                     ctx.lineTo(w, sgy);
                     ctx.stroke();
                 }
-                // Highway center laser rails
-                ctx.globalAlpha = 0.65;
-                ctx.strokeStyle = root.activePalette.yellow;
+                // Highway asphalt + glowing guardrails + rushing gold dashed center line
+                ctx.globalAlpha = 0.9;
+                ctx.fillStyle = root.activePalette.bg_dark;
+                ctx.beginPath();
+                ctx.moveTo(w * 0.5 - 30, swy); ctx.lineTo(w * 0.5 + 30, swy);
+                ctx.lineTo(w * 0.5 + w * 0.26, h); ctx.lineTo(w * 0.5 - w * 0.26, h);
+                ctx.closePath(); ctx.fill();
+                ctx.globalAlpha = 0.85;
+                ctx.strokeStyle = root.activePalette.cyan;
                 ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.moveTo(w * 0.5 - 18, swy);
-                ctx.lineTo(w * 0.5 - 180, h);
-                ctx.moveTo(w * 0.5 + 18, swy);
-                ctx.lineTo(w * 0.5 + 180, h);
+                ctx.moveTo(w * 0.5 - 30, swy); ctx.lineTo(w * 0.5 - w * 0.26, h);
+                ctx.moveTo(w * 0.5 + 30, swy); ctx.lineTo(w * 0.5 + w * 0.26, h);
                 ctx.stroke();
+                ctx.strokeStyle = root.activePalette.yellow;
+                ctx.lineWidth = 3;
+                for (i = 0; i < 7; i++) {
+                    var dp0 = ((root.t * 0.85 + i / 7) % 1.0);
+                    var dp1 = Math.min(1.0, dp0 + 0.06);
+                    ctx.globalAlpha = 0.3 + dp0 * 0.6;
+                    ctx.beginPath();
+                    ctx.moveTo(w * 0.5, swy + dp0 * dp0 * (h - swy));
+                    ctx.lineTo(w * 0.5, swy + dp1 * dp1 * (h - swy));
+                    ctx.stroke();
+                }
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "material-ocean") {
                 for (i = 0; i < root.particles.length; i++) {
