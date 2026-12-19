@@ -553,50 +553,25 @@ Window {
                     ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "synthwave-alley") {
-                ctx.lineWidth = 2;
-                for (i = 0; i < 65; i++) {
-                    var ax0 = ((i * 137 + root.t * 180) % (w + 100)) - 50;
-                    var ay0 = ((i * 89 + root.t * 480) % (h + 100)) - 50;
-                    ctx.globalAlpha = 0.35;
-                    ctx.strokeStyle = i % 2 === 0 ? root.activePalette.cyan : root.activePalette.accent;
-                    ctx.beginPath(); ctx.moveTo(ax0, ay0); ctx.lineTo(ax0 - 14, ay0 + 42); ctx.stroke();
-                }
-                ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "synthwave-vhs") {
-                var vcols = [root.activePalette.cyan, root.activePalette.accent, root.activePalette.yellow];
-                for (i = 0; i < 3; i++) {
-                    ctx.beginPath();
-                    for (var vx = 0; vx <= w; vx += 14) {
-                        var vy = h * 0.45 + Math.sin(vx * (0.008 + i * 0.004) + root.t * (2.5 + i * 0.7)) * (100 - i * 22) * Math.cos(vx * 0.002 + root.t * 0.5);
-                        if (vx === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
-                    }
-                    ctx.globalAlpha = 0.45; ctx.strokeStyle = vcols[i]; ctx.lineWidth = 3; ctx.stroke();
-                }
-                ctx.globalAlpha = 1.0;
-            } else if (root.activeId === "synthwave-cosmic") {
-                var cx0 = w * 0.5, cy0 = h * 0.48;
-                ctx.globalAlpha = 0.22; ctx.fillStyle = root.activePalette.purple;
-                ctx.beginPath(); ctx.arc(cx0, cy0, 120 + Math.sin(root.t * 1.4) * 6, 0, Math.PI * 2); ctx.fill();
-                for (i = 0; i < 2; i++) {
-                    ctx.globalAlpha = 0.35;
-                    ctx.strokeStyle = i === 0 ? root.activePalette.accent : root.activePalette.cyan;
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.ellipse(cx0 - (240 + i * 45), cy0 - (55 + i * 16), (240 + i * 45) * 2, (55 + i * 16) * 2);
-                    ctx.stroke();
-                }
-                ctx.globalAlpha = 1.0;
             } else if (root.activeId === "synthwave-ocean") {
-                ctx.globalAlpha = 0.25; ctx.fillStyle = root.activePalette.accent;
-                ctx.beginPath(); ctx.arc(w * 0.5, h * 0.44, 110, 0, Math.PI * 2); ctx.fill();
-                for (i = 0; i < 20; i++) {
-                    var oy = h * 0.56 + i * 20;
-                    var ow = 200 - i * 7 + Math.sin(root.t * 2.2 + i) * 30;
-                    ctx.globalAlpha = 0.30;
-                    ctx.strokeStyle = i % 2 === 0 ? root.activePalette.accent : root.activePalette.yellow;
+                for (i = 0; i < 42; i++) {
+                    var osx = ((i * 211) % w), osy = ((i * 83) % (h * 0.48));
+                    ctx.globalAlpha = 0.2 + 0.5 * Math.abs(Math.sin(root.t * 1.4 + i));
+                    ctx.fillStyle = i % 3 === 0 ? root.activePalette.cyan : root.activePalette.fg;
+                    ctx.fillRect(osx, osy, 2, 2);
+                }
+                var osrad = 120 + Math.sin(root.t * 1.2) * 8;
+                ctx.globalAlpha = 0.24 + 0.05 * Math.sin(root.t * 1.2);
+                ctx.fillStyle = root.activePalette.accent;
+                ctx.beginPath(); ctx.arc(w * 0.5, h * 0.44, osrad, 0, Math.PI * 2); ctx.fill();
+                for (i = 0; i < 24; i++) {
+                    var oy = h * 0.56 + i * 19;
+                    var ow = Math.max(24, 240 - i * 8 + Math.sin(root.t * 2.2 + i * 0.8) * 32);
+                    var ox = Math.sin(root.t * 1.3 + i * 0.6) * 10;
+                    ctx.globalAlpha = Math.max(0.08, 0.34 - i * 0.01);
+                    ctx.strokeStyle = i % 3 === 0 ? root.activePalette.yellow : (i % 2 === 0 ? root.activePalette.accent : root.activePalette.cyan);
                     ctx.lineWidth = 2.5;
-                    ctx.beginPath(); ctx.moveTo(w * 0.5 - ow, oy); ctx.lineTo(w * 0.5 + ow, oy); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(w * 0.5 - ow + ox, oy); ctx.lineTo(w * 0.5 + ow + ox, oy); ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "synthwave-84") {
