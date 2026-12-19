@@ -8,10 +8,8 @@ Window {
     id: root
     visibility: Window.FullScreen
     visible: true
-    color: root.previewTheme.bg
+    color: "transparent"
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
-
-    Behavior on color { ColorAnimation { duration: 180 } }
 
     property var allThemes: ThemeData.themes
     property var filteredThemes: []
@@ -96,6 +94,8 @@ Window {
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
+        opacity: 0.45
+        Behavior on opacity { NumberAnimation { duration: 150 } }
         visible: root.hasImageFile(root.previewTheme.wallpaper)
         source: root.hasImageFile(root.previewTheme.wallpaper)
             ? ("file://" + root.previewTheme.wallpaper)
@@ -104,7 +104,7 @@ Window {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.rgba(0, 0, 0, 0.45)
+        color: Qt.rgba(0, 0, 0, 0.32)
 
         MouseArea {
             anchors.fill: parent
@@ -118,7 +118,7 @@ Window {
         width: Math.min(parent.width * 0.78, 1060)
         height: Math.min(parent.height * 0.74, 640)
         radius: 16
-        color: root.previewTheme.bg
+        color: Qt.alpha(root.previewTheme.bg, 0.92)
         border.color: root.previewTheme.accent
         border.width: 1
         opacity: 0.0
