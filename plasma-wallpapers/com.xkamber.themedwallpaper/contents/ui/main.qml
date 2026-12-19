@@ -166,6 +166,48 @@ WallpaperItem {
                     ctx.stroke();
                 }
                 ctx.globalAlpha = 1.0;
+            } else if (root.themeId === "synthwave-alley") {
+                ctx.lineWidth = 1.5;
+                for (i = 0; i < 60; i++) {
+                    var ax0 = ((i * 137 + root.t * 160) % (w + 100)) - 50;
+                    var ay0 = ((i * 89 + root.t * 420) % (h + 100)) - 50;
+                    ctx.globalAlpha = 0.28;
+                    ctx.strokeStyle = i % 2 === 0 ? "#00f0ff" : "#ff2a85";
+                    ctx.beginPath(); ctx.moveTo(ax0, ay0); ctx.lineTo(ax0 - 12, ay0 + 36); ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.themeId === "synthwave-vhs") {
+                var vcols = ["#00f0ff", "#ff2a85", "#ffdd00"];
+                for (i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    for (var vx = 0; vx <= w; vx += 18) {
+                        var vy = h * 0.44 + Math.sin(vx * (0.008 + i * 0.004) + root.t * (2.2 + i * 0.7)) * (90 - i * 20) * Math.cos(vx * 0.002 + root.t * 0.4);
+                        if (vx === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+                    }
+                    ctx.globalAlpha = 0.35; ctx.strokeStyle = vcols[i]; ctx.lineWidth = 2.5; ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.themeId === "synthwave-cosmic") {
+                var cx0 = w * 0.5, cy0 = h * 0.47;
+                for (i = 0; i < 2; i++) {
+                    ctx.globalAlpha = 0.26;
+                    ctx.strokeStyle = i === 0 ? "#ff2a85" : "#00f0ff";
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.ellipse(cx0 - (240 + i * 40), cy0 - (55 + i * 14), (240 + i * 40) * 2, (55 + i * 14) * 2);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
+            } else if (root.themeId === "synthwave-ocean") {
+                for (i = 0; i < 18; i++) {
+                    var oy = h * 0.56 + i * 22;
+                    var ow = 180 - i * 7 + Math.sin(root.t * 2.0 + i) * 28;
+                    ctx.globalAlpha = 0.22;
+                    ctx.strokeStyle = i % 2 === 0 ? "#ff5e7e" : "#ffdd00";
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath(); ctx.moveTo(w * 0.5 - ow, oy); ctx.lineTo(w * 0.5 + ow, oy); ctx.stroke();
+                }
+                ctx.globalAlpha = 1.0;
             } else if (root.themeId === "tokyo-night" || root.themeId === "cyberpunk") {
                 ctx.lineWidth = 1.5;
                 for (i = 0; i < root.particles.length; i++) {
