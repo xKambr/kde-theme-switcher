@@ -6,8 +6,8 @@ import "themes_data.js" as ThemeData
 
 Window {
     id: root
-    width: 460
-    height: 440
+    width: 780
+    height: 460
     visible: true
     color: "transparent"
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Dialog
@@ -17,6 +17,15 @@ Window {
     property var filteredThemes: []
     property string activeId: ThemeData.currentId
     property var activePalette: ThemeData.activePalette
+    property var previewTheme: (themeList.currentIndex >= 0 && themeList.currentIndex < filteredThemes.length)
+        ? filteredThemes[themeList.currentIndex]
+        : activePalette
+
+    function hasImageFile(wp) {
+        if (!wp) return false
+        var lower = wp.toLowerCase()
+        return lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp")
+    }
 
     function updateFilter(query) {
         var q = query.trim().toLowerCase()
@@ -88,10 +97,13 @@ Window {
         anchors.fill: parent
         anchors.margins: 8
         radius: 14
-        color: activePalette.bg
-        border.color: activePalette.accent
+        color: root.previewTheme.bg
+        border.color: root.previewTheme.accent
         border.width: 1
         opacity: 0.0
+
+        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on border.color { ColorAnimation { duration: 150 } }
 
         transform: Scale {
             id: cardScale
@@ -114,7 +126,7 @@ Window {
 
                 Text {
                     text: "Theme Switcher"
-                    color: activePalette.fg
+                    color: root.previewTheme.fg
                     font.pixelSize: 15
                     font.bold: true
                 }
@@ -123,140 +135,322 @@ Window {
 
                 Text {
                     text: "Enter: apply · Esc: close"
-                    color: activePalette.muted
+                    color: root.previewTheme.muted
                     font.pixelSize: 11
                 }
             }
 
-            Rectangle {
-                Layout.fillWidth: true
-                height: 38
-                radius: 8
-                color: activePalette.bg_dark
-                border.color: searchInput.activeFocus ? activePalette.accent : activePalette.surface
-                border.width: 1
-
-                TextInput {
-                    id: searchInput
-                    anchors.fill: parent
-                    anchors.leftMargin: 12
-                    anchors.rightMargin: 12
-                    verticalAlignment: TextInput.AlignVCenter
-                    color: activePalette.fg
-                    selectionColor: activePalette.selection
-                    font.pixelSize: 13
-                    focus: true
-
-                    Text {
-                        anchors.fill: parent
-                        verticalAlignment: Text.AlignVCenter
-                        text: "Search themes..."
-                        color: activePalette.muted
-                        font.pixelSize: 13
-                        visible: searchInput.text.length === 0
-                    }
-
-                    onTextChanged: root.updateFilter(text)
-
-                    Keys.onDownPressed: {
-                        if (themeList.currentIndex < themeList.count - 1) {
-                            themeList.currentIndex++
-                            themeList.positionViewAtIndex(themeList.currentIndex, ListView.Contain)
-                        }
-                    }
-                    Keys.onUpPressed: {
-                        if (themeList.currentIndex > 0) {
-                            themeList.currentIndex--
-                            themeList.positionViewAtIndex(themeList.currentIndex, ListView.Contain)
-                        }
-                    }
-                    Keys.onReturnPressed: root.selectCurrent()
-                    Keys.onEnterPressed: root.selectCurrent()
-                    Keys.onEscapePressed: Qt.quit()
-                }
-            }
-
-            ListView {
-                id: themeList
+            RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                clip: true
-                model: root.filteredThemes
-                highlightFollowsCurrentItem: false
-                boundsBehavior: Flickable.StopAtBounds
-                spacing: 4
+                spacing: 14
 
-                ScrollBar.vertical: ScrollBar {
-                    policy: ScrollBar.AsNeeded
-                }
+                ColumnLayout {
+                    Layout.preferredWidth: 300
+                    Layout.fillHeight: true
+                    spacing: 10
 
-                highlight: Rectangle {
-                    width: themeList.width
-                    height: 48
-                    radius: 8
-                    color: activePalette.selection
-                    y: themeList.currentItem ? themeList.currentItem.y : 0
+                    Rectangle {
+                        Layout.fillWidth: true
+                        height: 38
+                        radius: 8
+                        color: root.previewTheme.bg_dark
+                        border.color: searchInput.activeFocus ? root.previewTheme.accent : root.previewTheme.surface
+                        border.width: 1
 
-                    Behavior on y {
-                        NumberAnimation {
-                            duration: 150
-                            easing.type: Easing.OutCubic
+                        TextInput {
+                            id: searchInput
+                            anchors.fill: parent
+                            anchors.leftMargin: 12
+                            anchors.rightMargin: 12
+                            verticalAlignment: TextInput.AlignVCenter
+                            color: root.previewTheme.fg
+                            selectionColor: root.previewTheme.selection
+                            font.pixelSize: 13
+                            focus: true
+
+                            Text {
+                                anchors.fill: parent
+                                verticalAlignment: Text.AlignVCenter
+                                text: "Search themes..."
+                                color: root.previewTheme.muted
+                                font.pixelSize: 13
+                                visible: searchInput.text.length === 0
+                            }
+
+                            onTextChanged: root.updateFilter(text)
+
+                            Keys.onDownPressed: {
+                                if (themeList.currentIndex < themeList.count - 1) {
+                                    themeList.currentIndex++
+                                    themeList.positionViewAtIndex(themeList.currentIndex, ListView.Contain)
+                                }
+                            }
+                            Keys.onUpPressed: {
+                                if (themeList.currentIndex > 0) {
+                                    themeList.currentIndex--
+                                    themeList.positionViewAtIndex(themeList.currentIndex, ListView.Contain)
+                                }
+                            }
+                            Keys.onReturnPressed: root.selectCurrent()
+                            Keys.onEnterPressed: root.selectCurrent()
+                            Keys.onEscapePressed: Qt.quit()
+                        }
+                    }
+
+                    ListView {
+                        id: themeList
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
+                        model: root.filteredThemes
+                        highlightFollowsCurrentItem: false
+                        boundsBehavior: Flickable.StopAtBounds
+                        spacing: 4
+
+                        ScrollBar.vertical: ScrollBar {
+                            policy: ScrollBar.AsNeeded
+                        }
+
+                        highlight: Rectangle {
+                            width: themeList.width
+                            height: 46
+                            radius: 8
+                            color: root.previewTheme.selection
+                            y: themeList.currentItem ? themeList.currentItem.y : 0
+
+                            Behavior on y {
+                                NumberAnimation {
+                                    duration: 150
+                                    easing.type: Easing.OutCubic
+                                }
+                            }
+                        }
+
+                        delegate: Item {
+                            width: themeList.width
+                            height: 46
+
+                            MouseArea {
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onEntered: themeList.currentIndex = index
+                                onClicked: {
+                                    themeList.currentIndex = index
+                                    root.selectCurrent()
+                                }
+                            }
+
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 12
+                                anchors.rightMargin: 12
+                                spacing: 8
+
+                                Text {
+                                    text: modelData.name
+                                    color: root.previewTheme.fg
+                                    font.pixelSize: 13
+                                    font.bold: modelData.id === root.activeId
+                                    elide: Text.ElideRight
+                                    Layout.fillWidth: true
+                                }
+
+                                Text {
+                                    text: "active"
+                                    color: root.previewTheme.accent
+                                    font.pixelSize: 10
+                                    visible: modelData.id === root.activeId
+                                }
+
+                                Row {
+                                    spacing: 4
+                                    Repeater {
+                                        model: [
+                                            modelData.red,
+                                            modelData.green,
+                                            modelData.yellow,
+                                            modelData.blue,
+                                            modelData.purple,
+                                            modelData.cyan
+                                        ]
+                                        delegate: Rectangle {
+                                            width: 9
+                                            height: 9
+                                            radius: 5
+                                            color: modelData
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
 
-                delegate: Item {
-                    width: themeList.width
-                    height: 48
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    spacing: 10
 
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onEntered: themeList.currentIndex = index
-                        onClicked: {
-                            themeList.currentIndex = index
-                            root.selectCurrent()
+                    Rectangle {
+                        Layout.fillWidth: true
+                        height: 185
+                        radius: 10
+                        clip: true
+                        color: root.previewTheme.bg_dark
+                        border.color: root.previewTheme.surface
+                        border.width: 1
+
+                        gradient: Gradient {
+                            GradientStop { position: 0.0; color: root.previewTheme.bg_dark }
+                            GradientStop { position: 1.0; color: root.previewTheme.surface }
+                        }
+
+                        Image {
+                            anchors.fill: parent
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            visible: root.hasImageFile(root.previewTheme.wallpaper)
+                            source: root.hasImageFile(root.previewTheme.wallpaper)
+                                ? ("file://" + root.previewTheme.wallpaper)
+                                : ""
+                        }
+
+                        Rectangle {
+                            anchors.left: parent.left
+                            anchors.bottom: parent.bottom
+                            anchors.margins: 10
+                            radius: 6
+                            color: Qt.rgba(0, 0, 0, 0.55)
+                            implicitWidth: badgeRow.implicitWidth + 16
+                            implicitHeight: badgeRow.implicitHeight + 8
+
+                            RowLayout {
+                                id: badgeRow
+                                anchors.centerIn: parent
+                                spacing: 8
+
+                                Text {
+                                    text: root.previewTheme.name
+                                    color: root.previewTheme.fg
+                                    font.pixelSize: 12
+                                    font.bold: true
+                                }
+
+                                Rectangle {
+                                    visible: root.previewTheme.id === root.activeId
+                                    radius: 4
+                                    color: root.previewTheme.accent
+                                    implicitWidth: activeLabel.implicitWidth + 10
+                                    implicitHeight: activeLabel.implicitHeight + 4
+
+                                    Text {
+                                        id: activeLabel
+                                        anchors.centerIn: parent
+                                        text: "Active"
+                                        color: root.previewTheme.bg_dark
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        radius: 10
+                        color: root.previewTheme.bg_dark
+                        border.color: root.previewTheme.surface
+                        border.width: 1
+                        clip: true
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            spacing: 6
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                Rectangle { width: 9; height: 9; radius: 5; color: root.previewTheme.red }
+                                Rectangle { width: 9; height: 9; radius: 5; color: root.previewTheme.yellow }
+                                Rectangle { width: 9; height: 9; radius: 5; color: root.previewTheme.green }
+
+                                Text {
+                                    text: "konsole — " + root.previewTheme.name
+                                    color: root.previewTheme.muted
+                                    font.family: "monospace"
+                                    font.pixelSize: 11
+                                    Layout.leftMargin: 6
+                                }
+                                Item { Layout.fillWidth: true }
+                            }
+
+                            Column {
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                spacing: 3
+
+                                Text {
+                                    font.family: "monospace"
+                                    font.pixelSize: 11
+                                    textFormat: Text.RichText
+                                    text: "<font color='" + root.previewTheme.muted + "'># " + root.previewTheme.name + " palette preview</font>"
+                                }
+                                Text {
+                                    font.family: "monospace"
+                                    font.pixelSize: 11
+                                    textFormat: Text.RichText
+                                    text: "<font color='" + root.previewTheme.green + "'>xkamber@cachyos</font> "
+                                        + "<font color='" + root.previewTheme.blue + "'>theme-switch</font> "
+                                        + "<font color='" + root.previewTheme.cyan + "'>--apply</font> "
+                                        + "<font color='" + root.previewTheme.yellow + "'>\"" + root.previewTheme.id + "\"</font>"
+                                }
+                                Text {
+                                    font.family: "monospace"
+                                    font.pixelSize: 11
+                                    textFormat: Text.RichText
+                                    text: "<font color='" + root.previewTheme.purple + "'>let</font> "
+                                        + "<font color='" + root.previewTheme.fg + "'>accent</font> = "
+                                        + "<font color='" + root.previewTheme.accent + "'>" + root.previewTheme.accent + "</font>"
+                                }
+                                Text {
+                                    font.family: "monospace"
+                                    font.pixelSize: 11
+                                    textFormat: Text.RichText
+                                    text: "<font color='" + root.previewTheme.fg_dim + "'>Plasma · Konsole · Ghostty · Alacritty · Fish · btop</font>"
+                                }
+                            }
                         }
                     }
 
                     RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 12
-                        anchors.rightMargin: 12
-                        spacing: 10
+                        Layout.fillWidth: true
+                        spacing: 6
 
-                        Text {
-                            text: modelData.name
-                            color: activePalette.fg
-                            font.pixelSize: 14
-                            font.bold: modelData.id === root.activeId
-                            Layout.fillWidth: true
-                        }
-
-                        Text {
-                            text: "active"
-                            color: activePalette.accent
-                            font.pixelSize: 11
-                            visible: modelData.id === root.activeId
-                        }
-
-                        Row {
-                            spacing: 5
-                            Repeater {
-                                model: [
-                                    modelData.red,
-                                    modelData.green,
-                                    modelData.yellow,
-                                    modelData.blue,
-                                    modelData.purple,
-                                    modelData.cyan
-                                ]
-                                delegate: Rectangle {
-                                    width: 11
-                                    height: 11
-                                    radius: 6
-                                    color: modelData
-                                }
+                        Repeater {
+                            model: [
+                                root.previewTheme.bg,
+                                root.previewTheme.surface,
+                                root.previewTheme.selection,
+                                root.previewTheme.accent,
+                                root.previewTheme.red,
+                                root.previewTheme.green,
+                                root.previewTheme.yellow,
+                                root.previewTheme.blue,
+                                root.previewTheme.purple,
+                                root.previewTheme.cyan
+                            ]
+                            delegate: Rectangle {
+                                Layout.fillWidth: true
+                                height: 14
+                                radius: 4
+                                color: modelData
+                                border.color: root.previewTheme.surface
+                                border.width: 1
                             }
                         }
                     }
