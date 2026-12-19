@@ -6,12 +6,12 @@ import "themes_data.js" as ThemeData
 
 Window {
     id: root
-    width: 780
-    height: 460
+    visibility: Window.FullScreen
     visible: true
-    color: "transparent"
-    flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Dialog
-    modality: Qt.ApplicationModal
+    color: root.previewTheme.bg
+    flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
+
+    Behavior on color { ColorAnimation { duration: 180 } }
 
     property var allThemes: ThemeData.themes
     property var filteredThemes: []
@@ -77,7 +77,7 @@ Window {
         NumberAnimation {
             target: cardScale
             property: "xScale"
-            from: 0.94
+            from: 0.96
             to: 1.0
             duration: 200
             easing.type: Easing.OutCubic
@@ -85,18 +85,39 @@ Window {
         NumberAnimation {
             target: cardScale
             property: "yScale"
-            from: 0.94
+            from: 0.96
             to: 1.0
             duration: 200
             easing.type: Easing.OutCubic
         }
     }
 
+    Image {
+        anchors.fill: parent
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+        visible: root.hasImageFile(root.previewTheme.wallpaper)
+        source: root.hasImageFile(root.previewTheme.wallpaper)
+            ? ("file://" + root.previewTheme.wallpaper)
+            : ""
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: Qt.rgba(0, 0, 0, 0.45)
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: Qt.quit()
+        }
+    }
+
     Rectangle {
         id: card
-        anchors.fill: parent
-        anchors.margins: 8
-        radius: 14
+        anchors.centerIn: parent
+        width: Math.min(parent.width * 0.78, 1060)
+        height: Math.min(parent.height * 0.74, 640)
+        radius: 16
         color: root.previewTheme.bg
         border.color: root.previewTheme.accent
         border.width: 1
@@ -109,16 +130,20 @@ Window {
             id: cardScale
             origin.x: card.width / 2
             origin.y: card.height / 2
-            xScale: 0.94
-            yScale: 0.94
+            xScale: 0.96
+            yScale: 0.96
+        }
+
+        MouseArea {
+            anchors.fill: parent
         }
 
         Keys.onEscapePressed: Qt.quit()
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 16
-            spacing: 12
+            anchors.margins: 20
+            spacing: 14
 
             RowLayout {
                 Layout.fillWidth: true
@@ -127,32 +152,32 @@ Window {
                 Text {
                     text: "Theme Switcher"
                     color: root.previewTheme.fg
-                    font.pixelSize: 15
+                    font.pixelSize: 17
                     font.bold: true
                 }
 
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: "Enter: apply · Esc: close"
+                    text: "Enter: apply · Esc or click outside: close"
                     color: root.previewTheme.muted
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                 }
             }
 
             RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 14
+                spacing: 18
 
                 ColumnLayout {
-                    Layout.preferredWidth: 300
+                    Layout.preferredWidth: 320
                     Layout.fillHeight: true
                     spacing: 10
 
                     Rectangle {
                         Layout.fillWidth: true
-                        height: 38
+                        height: 40
                         radius: 8
                         color: root.previewTheme.bg_dark
                         border.color: searchInput.activeFocus ? root.previewTheme.accent : root.previewTheme.surface
@@ -166,7 +191,7 @@ Window {
                             verticalAlignment: TextInput.AlignVCenter
                             color: root.previewTheme.fg
                             selectionColor: root.previewTheme.selection
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             focus: true
 
                             Text {
@@ -174,7 +199,7 @@ Window {
                                 verticalAlignment: Text.AlignVCenter
                                 text: "Search themes..."
                                 color: root.previewTheme.muted
-                                font.pixelSize: 13
+                                font.pixelSize: 14
                                 visible: searchInput.text.length === 0
                             }
 
@@ -214,7 +239,7 @@ Window {
 
                         highlight: Rectangle {
                             width: themeList.width
-                            height: 46
+                            height: 48
                             radius: 8
                             color: root.previewTheme.selection
                             y: themeList.currentItem ? themeList.currentItem.y : 0
@@ -229,7 +254,7 @@ Window {
 
                         delegate: Item {
                             width: themeList.width
-                            height: 46
+                            height: 48
 
                             MouseArea {
                                 anchors.fill: parent
@@ -250,7 +275,7 @@ Window {
                                 Text {
                                     text: modelData.name
                                     color: root.previewTheme.fg
-                                    font.pixelSize: 13
+                                    font.pixelSize: 14
                                     font.bold: modelData.id === root.activeId
                                     elide: Text.ElideRight
                                     Layout.fillWidth: true
@@ -259,7 +284,7 @@ Window {
                                 Text {
                                     text: "active"
                                     color: root.previewTheme.accent
-                                    font.pixelSize: 10
+                                    font.pixelSize: 11
                                     visible: modelData.id === root.activeId
                                 }
 
@@ -275,8 +300,8 @@ Window {
                                             modelData.cyan
                                         ]
                                         delegate: Rectangle {
-                                            width: 9
-                                            height: 9
+                                            width: 10
+                                            height: 10
                                             radius: 5
                                             color: modelData
                                         }
@@ -290,11 +315,11 @@ Window {
                 ColumnLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    spacing: 10
+                    spacing: 12
 
                     Rectangle {
                         Layout.fillWidth: true
-                        height: 185
+                        Layout.preferredHeight: Math.round(card.height * 0.46)
                         radius: 10
                         clip: true
                         color: root.previewTheme.bg_dark
@@ -319,11 +344,11 @@ Window {
                         Rectangle {
                             anchors.left: parent.left
                             anchors.bottom: parent.bottom
-                            anchors.margins: 10
+                            anchors.margins: 12
                             radius: 6
-                            color: Qt.rgba(0, 0, 0, 0.55)
-                            implicitWidth: badgeRow.implicitWidth + 16
-                            implicitHeight: badgeRow.implicitHeight + 8
+                            color: Qt.rgba(0, 0, 0, 0.6)
+                            implicitWidth: badgeRow.implicitWidth + 18
+                            implicitHeight: badgeRow.implicitHeight + 10
 
                             RowLayout {
                                 id: badgeRow
@@ -333,7 +358,7 @@ Window {
                                 Text {
                                     text: root.previewTheme.name
                                     color: root.previewTheme.fg
-                                    font.pixelSize: 12
+                                    font.pixelSize: 14
                                     font.bold: true
                                 }
 
@@ -368,22 +393,22 @@ Window {
 
                         ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: 10
-                            spacing: 6
+                            anchors.margins: 14
+                            spacing: 8
 
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 6
 
-                                Rectangle { width: 9; height: 9; radius: 5; color: root.previewTheme.red }
-                                Rectangle { width: 9; height: 9; radius: 5; color: root.previewTheme.yellow }
-                                Rectangle { width: 9; height: 9; radius: 5; color: root.previewTheme.green }
+                                Rectangle { width: 10; height: 10; radius: 5; color: root.previewTheme.red }
+                                Rectangle { width: 10; height: 10; radius: 5; color: root.previewTheme.yellow }
+                                Rectangle { width: 10; height: 10; radius: 5; color: root.previewTheme.green }
 
                                 Text {
                                     text: "konsole — " + root.previewTheme.name
                                     color: root.previewTheme.muted
                                     font.family: "monospace"
-                                    font.pixelSize: 11
+                                    font.pixelSize: 12
                                     Layout.leftMargin: 6
                                 }
                                 Item { Layout.fillWidth: true }
@@ -392,17 +417,17 @@ Window {
                             Column {
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
-                                spacing: 3
+                                spacing: 5
 
                                 Text {
                                     font.family: "monospace"
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                     textFormat: Text.RichText
                                     text: "<font color='" + root.previewTheme.muted + "'># " + root.previewTheme.name + " palette preview</font>"
                                 }
                                 Text {
                                     font.family: "monospace"
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                     textFormat: Text.RichText
                                     text: "<font color='" + root.previewTheme.green + "'>xkamber@cachyos</font> "
                                         + "<font color='" + root.previewTheme.blue + "'>theme-switch</font> "
@@ -411,17 +436,19 @@ Window {
                                 }
                                 Text {
                                     font.family: "monospace"
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                     textFormat: Text.RichText
                                     text: "<font color='" + root.previewTheme.purple + "'>let</font> "
                                         + "<font color='" + root.previewTheme.fg + "'>accent</font> = "
-                                        + "<font color='" + root.previewTheme.accent + "'>" + root.previewTheme.accent + "</font>"
+                                        + "<font color='" + root.previewTheme.accent + "'>" + root.previewTheme.accent + "</font>  "
+                                        + "<font color='" + root.previewTheme.muted + "'>// " + root.previewTheme.scheme_name + "</font>"
                                 }
                                 Text {
                                     font.family: "monospace"
-                                    font.pixelSize: 11
+                                    font.pixelSize: 13
                                     textFormat: Text.RichText
-                                    text: "<font color='" + root.previewTheme.fg_dim + "'>Plasma · Konsole · Ghostty · Alacritty · Fish · btop</font>"
+                                    text: "<font color='" + root.previewTheme.fg_dim + "'>Targets:</font> "
+                                        + "<font color='" + root.previewTheme.fg + "'>Plasma · Konsole · Ghostty · Alacritty · Fish · btop</font>"
                                 }
                             }
                         }
@@ -429,7 +456,7 @@ Window {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 6
+                        spacing: 8
 
                         Repeater {
                             model: [
@@ -446,8 +473,8 @@ Window {
                             ]
                             delegate: Rectangle {
                                 Layout.fillWidth: true
-                                height: 14
-                                radius: 4
+                                height: 20
+                                radius: 5
                                 color: modelData
                                 border.color: root.previewTheme.surface
                                 border.width: 1
