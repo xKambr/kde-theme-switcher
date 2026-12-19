@@ -6,7 +6,8 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p "$HOME/.local/bin" \
          "$HOME/.local/share/theme-switcher" \
          "$HOME/.local/share/applications" \
-         "$HOME/Pictures"
+         "$HOME/Pictures" \
+         "$HOME/Pictures/lockscreens"
 
 cp "$REPO_DIR/bin/theme-switch" "$HOME/.local/bin/theme-switch"
 cp "$REPO_DIR/bin/theme-screensaver" "$HOME/.local/bin/theme-screensaver"
@@ -17,6 +18,7 @@ cp "$REPO_DIR/qml/screensaver.qml" "$HOME/.local/share/theme-switcher/screensave
 sed "s|/home/xkamber|$HOME|g" "$REPO_DIR/themes.json" > "$HOME/.local/share/theme-switcher/themes.json"
 
 cp "$REPO_DIR/wallpapers/"* "$HOME/Pictures/"
+cp "$REPO_DIR/lockscreens/"* "$HOME/Pictures/lockscreens/"
 
 for f in "$REPO_DIR/desktop/"*.desktop; do
     sed "s|/home/xkamber|$HOME|g" "$f" > "$HOME/.local/share/applications/$(basename "$f")"

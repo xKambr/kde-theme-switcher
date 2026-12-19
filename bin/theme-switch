@@ -385,6 +385,21 @@ def apply_wallpaper(t: dict) -> None:
         )
 
 
+def apply_lockscreen(t: dict) -> None:
+    ls = t.get("lockscreen", "")
+    if ls and Path(ls).exists():
+        for key in ("Image", "PreviewImage"):
+            subprocess.run(
+                [
+                    "kwriteconfig6", "--file", "kscreenlockerrc",
+                    "--group", "Greeter", "--group", "Wallpaper",
+                    "--group", "org.kde.image", "--group", "General",
+                    "--key", key, f"file://{ls}",
+                ],
+                check=False,
+            )
+
+
 def apply_theme(theme_id: str) -> None:
     themes = load_themes()
     match = next((t for t in themes if t["id"] == theme_id), None)
@@ -398,6 +413,7 @@ def apply_theme(theme_id: str) -> None:
     write_fish(match)
     write_btop(match)
     apply_wallpaper(match)
+    apply_lockscreen(match)
     CURRENT_FILE.write_text(match["id"], encoding="utf-8")
     subprocess.run(
         ["notify-send", "-a", "Theme Switcher", "Theme Applied", match["name"]],

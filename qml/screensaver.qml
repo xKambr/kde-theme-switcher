@@ -554,25 +554,65 @@ Window {
                 }
                 ctx.globalAlpha = 1.0;
             } else if (root.activeId === "synthwave-84") {
-                var swy = h * 0.52;
-                ctx.fillStyle = root.activePalette.accent;
-                for (i = 0; i < 6; i++) {
-                    ctx.globalAlpha = 0.16 + 0.05 * Math.sin(root.t * 2.0 + i * 0.5) - i * 0.02;
-                    var swOff = Math.sin(root.t * 1.5 + i) * 6;
-                    ctx.fillRect(w * 0.5 - 110 + swOff, swy - 130 + i * 22, 220, 14 - i);
+                var swy = h * 0.56;
+                // Twinkling stars in upper sky
+                for (i = 0; i < 48; i++) {
+                    var sx = ((i * 197) % w);
+                    var sy = ((i * 89) % (swy - 40));
+                    ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(root.t * 1.8 + i));
+                    ctx.fillStyle = i % 3 === 0 ? root.activePalette.cyan : root.activePalette.fg;
+                    ctx.fillRect(sx, sy, 2, 2);
                 }
+                // Pulsing sun halo
+                var srad = 128 + Math.sin(root.t * 1.5) * 6;
+                ctx.globalAlpha = 0.16;
+                ctx.fillStyle = root.activePalette.accent;
+                ctx.beginPath();
+                ctx.arc(w * 0.5, swy - 95, srad, 0, Math.PI * 2);
+                ctx.fill();
+                // Striped gradient synthwave sun
+                var sunColors = [root.activePalette.yellow, "#ff8c00", root.activePalette.accent, root.activePalette.purple];
+                for (i = 0; i < 8; i++) {
+                    var stripeY = swy - 185 + i * 21;
+                    var dy = (stripeY - (swy - 95));
+                    var halfW = Math.sqrt(Math.max(0, 105 * 105 - dy * dy));
+                    var swOff = Math.sin(root.t * 1.6 + i * 0.6) * 4;
+                    ctx.globalAlpha = 0.85 - i * 0.05;
+                    ctx.fillStyle = sunColors[Math.min(sunColors.length - 1, Math.floor(i / 2))];
+                    ctx.fillRect(w * 0.5 - halfW + swOff, stripeY, halfW * 2, 15 - i * 0.8);
+                }
+                // Neon-rimmed mountain horizon
+                ctx.globalAlpha = 0.9;
+                ctx.fillStyle = root.activePalette.bg_dark;
+                ctx.beginPath();
+                ctx.moveTo(0, swy);
+                ctx.lineTo(w * 0.14, swy - 68);
+                ctx.lineTo(w * 0.28, swy - 18);
+                ctx.lineTo(w * 0.42, swy - 82);
+                ctx.lineTo(w * 0.56, swy - 24);
+                ctx.lineTo(w * 0.72, swy - 74);
+                ctx.lineTo(w * 0.86, swy - 28);
+                ctx.lineTo(w, swy);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = root.activePalette.cyan;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                // Fast-scrolling 3D perspective laser grid
                 ctx.strokeStyle = root.activePalette.cyan;
                 ctx.lineWidth = 1.5;
-                ctx.globalAlpha = 0.24;
-                for (i = -8; i <= 8; i++) {
+                ctx.globalAlpha = 0.35;
+                for (i = -12; i <= 12; i++) {
                     ctx.beginPath();
                     ctx.moveTo(w * 0.5 + i * 28, swy);
-                    ctx.lineTo(w * 0.5 + i * 120, h);
+                    ctx.lineTo(w * 0.5 + i * 140, h);
                     ctx.stroke();
                 }
-                for (i = 0; i < 8; i++) {
-                    var sprog = ((root.t * 0.45 + i / 8) % 1.0);
+                ctx.strokeStyle = root.activePalette.accent;
+                for (i = 0; i < 10; i++) {
+                    var sprog = ((root.t * 0.6 + i / 10) % 1.0);
                     var sgy = swy + sprog * sprog * (h - swy);
+                    ctx.globalAlpha = 0.18 + sprog * 0.32;
                     ctx.beginPath();
                     ctx.moveTo(0, sgy);
                     ctx.lineTo(w, sgy);
